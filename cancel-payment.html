@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Cancelled - Artspark Fairs</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .cancel-hero {
+            background: linear-gradient(rgba(26, 26, 46, 0.9), rgba(154, 43, 110, 0.9));
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .cancel-content {
+            max-width: 600px;
+            margin: 40px auto;
+            text-align: center;
+        }
+
+        .cancel-box {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--box-shadow);
+            margin: 30px 0;
+        }
+
+        .cancel-icon {
+            font-size: 4rem;
+            color: #e74c3c;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <main>
+        <section class="cancel-hero">
+            <div class="container">
+                <h1>Payment Cancelled</h1>
+                <p class="tagline">No payment was processed</p>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <div class="cancel-content">
+                    <div class="cancel-box">
+                        <div class="cancel-icon">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <h2>Payment Not Completed</h2>
+                        <p>Your payment process was cancelled. No charges were made to your account.</p>
+                        <p>If this was a mistake, you can try again or contact us for assistance.</p>
+
+                        <div class="help-box"
+                            style="margin-top: 30px; text-align: left; background: #f8f9fa; padding: 20px; border-radius: var(--border-radius);">
+                            <h3>Need Help?</h3>
+                            <ul>
+                                <li>Contact us at payments@artsparkfairs.org</li>
+                                <li>Call us at (602) 555-1234</li>
+                                <li>Try using a different payment method</li>
+                            </ul>
+                        </div>
+
+                        <div class="action-buttons"
+                            style="margin-top: 30px; display: flex; gap: 15px; justify-content: center;">
+                            <a href="index.html" class="btn">Return Home</a>
+                            <button onclick="window.history.back()" class="btn btn-secondary">Try Again</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

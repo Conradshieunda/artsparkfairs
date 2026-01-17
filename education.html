@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Education & Classes - Artspark Fairs</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Open+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        /* Additional Education-specific Styles */
+        .education-hero {
+            background: linear-gradient(rgba(26, 26, 46, 0.85), rgba(154, 43, 110, 0.8)), url('../images/education-hero.jpg');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .education-hero h1 {
+            color: var(--white);
+        }
+
+        .education-hero .tagline {
+            color: var(--secondary-color);
+        }
+
+        .class-categories {
+            margin-bottom: 40px;
+        }
+
+        .category-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+
+        .category-tab {
+            background-color: var(--gray);
+            border: none;
+            padding: 12px 25px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            color: var(--dark-color);
+        }
+
+        .category-tab.active,
+        .category-tab:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        /* Classes Grid */
+        .classes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .class-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+
+        .class-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .class-img {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+            background-color: #f0f0f0;
+        }
+
+        .class-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .class-card:hover .class-img img {
+            transform: scale(1.05);
+        }
+
+        .class-info {
+            padding: 25px;
+        }
+
+        /* Class Category Styling with Icons */
+        .class-category {
+            display: inline-block;
+            background-color: var(--light-color);
+            color: var(--primary-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            position: relative;
+            padding-left: 35px;
+        }
+
+        .class-category[data-category="painting"]::before {
+            content: "🎨";
+            position: absolute;
+            left: 10px;
+            font-size: 1rem;
+        }
+
+        .class-category[data-category="ceramics"]::before {
+            content: "🏺";
+            position: absolute;
+            left: 10px;
+            font-size: 1rem;
+        }
+
+        .class-category[data-category="youth"]::before {
+            content: "👧👦";
+            position: absolute;
+            left: 10px;
+            font-size: 1rem;
+        }
+
+        .class-category[data-category="family"]::before {
+            content: "👨‍👩‍👧‍👦";
+            position: absolute;
+            left: 10px;
+            font-size: 1rem;
+        }
+
+        .class-category[data-category="professional"]::before {
+            content: "💼";
+            position: absolute;
+            left: 10px;
+            font-size: 1rem;
+        }
+
+        .class-info-text {
+            margin-bottom: 20px;
+        }
+
+        .class-instructor,
+        .class-date,
+        .class-time,
+        .class-level {
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            color: var(--text-color);
+        }
+
+        .class-instructor strong,
+        .class-date strong,
+        .class-time strong,
+        .class-level strong {
+            color: var(--primary-color);
+        }
+
+        .class-price {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .member-price {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+
+        /* Class Actions */
+        .class-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--gray);
+        }
+
+        /* Camps Grid */
+        .camps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .camp-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+
+        .camp-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .camp-header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 20px;
+        }
+
+        .camp-header h3 {
+            color: var(--white);
+            margin-bottom: 5px;
+        }
+
+        .camp-age {
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        .camp-details {
+            padding: 25px;
+        }
+
+        .camp-price {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .camp-member-price {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .camp-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        /* Outreach Items */
+        .outreach-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .outreach-item {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 40px;
+            align-items: flex-start;
+        }
+
+        .outreach-icon {
+            flex: 0 0 60px;
+            height: 60px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .outreach-text {
+            flex: 1;
+        }
+
+        .outreach-text h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        /* PayPal Button Custom Styles */
+        .paypal-custom-btn {
+            display: inline-block;
+            position: relative;
+            border: none;
+            cursor: pointer;
+        }
+
+        .paypal-form-wrapper {
+            display: inline-block;
+            position: relative;
+        }
+
+        .paypal-form-wrapper .paypal-btn-image {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .custom-paypal-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.3s;
+            font-size: 0.9rem;
+            text-decoration: none;
+            position: relative;
+            z-index: 1;
+        }
+
+        .custom-paypal-btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .custom-paypal-btn i {
+            font-size: 0.9rem;
+        }
+
+        .custom-paypal-btn.donate {
+            background-color: #ff6b6b;
+        }
+
+        .custom-paypal-btn.donate:hover {
+            background-color: #ff5252;
+        }
+
+        .custom-paypal-btn.support {
+            background-color: #4ecdc4;
+        }
+
+        .custom-paypal-btn.support:hover {
+            background-color: #26a69a;
+        }
+
+        @media (max-width: 768px) {
+
+            .classes-grid,
+            .camps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .class-actions,
+            .camp-actions {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+
+            .outreach-item {
+                flex-direction: column;
+            }
+
+            .category-tabs {
+                flex-direction: column;
+            }
+
+            .category-tab {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .class-img {
+                height: 180px;
+            }
+
+            .education-hero {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <main>
+        <!-- Education Hero -->
+        <section class="education-hero">
+            <div class="container">
+                <h1>Education & Classes</h1>
+                <p class="tagline">Nurturing Creativity Through Learning</p>
+                <p>Join our community of learners and explore your creative potential with expert instructors in our
+                    state-of-the-art studios.</p>
+            </div>
+        </section>
+
+        <!-- Class Schedule -->
+        <section id="schedule">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Class Schedule</h2>
+                    <p>Explore our wide range of art classes for all ages and skill levels</p>
+                </div>
+
+                <div class="class-categories">
+                    <div class="category-tabs">
+                        <button class="category-tab active" data-category="all">All Classes</button>
+                        <button class="category-tab" data-category="adult">Adult Classes</button>
+                        <button class="category-tab" data-category="youth">Youth Classes</button>
+                        <button class="category-tab" data-category="family">Family Workshops</button>
+                        <button class="category-tab" data-category="professional">Professional Development</button>
+                    </div>
+
+                    <div class="classes-grid">
+                        <!-- Watercolor Painting -->
+                        <div class="class-card" data-category="adult">
+                            <div class="class-img">
+                                <img src="images/watercolor-class.jpg" alt="Watercolor painting class">
+                            </div>
+                            <div class="class-info">
+                                <span class="class-category" data-category="painting">Painting</span>
+                                <h3>Introduction to Watercolor Techniques</h3>
+
+                                <div class="class-info-text">
+                                    <p class="class-instructor"><strong>Instructor:</strong> Lucy May</p>
+                                    <p class="class-date"><strong>Dates:</strong> April 5 - May 24, 2026 (Saturdays)</p>
+                                    <p class="class-time"><strong>Time:</strong> 10:00 AM - 12:30 PM</p>
+                                    <p class="class-level"><strong>Level:</strong> Beginner</p>
+                                    <p>Learn the fundamentals of watercolor painting, including color mixing, washes,
+                                        and layering techniques. Perfect for absolute beginners.</p>
+                                </div>
+
+                                <div class="class-actions">
+                                    <div>
+                                        <span class="class-price">$245</span>
+                                        <span class="member-price">Members: $220</span>
+                                    </div>
+                                    <div class="paypal-form-wrapper">
+                                        <form action="https://www.paypal.com/donate" method="post" target="_top">
+                                            <input type="hidden" name="hosted_button_id" value="5YPNUVK5GCCJW" />
+                                            <input type="hidden" name="item_name"
+                                                value="Class Registration: Introduction to Watercolor Techniques" />
+                                            <input type="image"
+                                                src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_SM.gif"
+                                                border="0" name="submit"
+                                                title="PayPal - The safer, easier way to pay online!"
+                                                alt="Donate with PayPal button" class="paypal-btn-image" />
+                                            <img alt="" border="0" src="https://www.paypal.com/en_US/i/scr/pixel.gif"
+                                                width="1" height="1" />
+                                        </form>
+                                        <button type="button" class="custom-paypal-btn">
+                                            <i class="fas fa-shopping-cart"></i> Register Now
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ceramics/Wheel Throwing -->
+                        <div class="class-card" data-category="adult">
+                            <div class="class-img">
+                                <img src="images/wheel-throwing-class.jpg" alt="Pottery wheel throwing class">
+                            </div>
+                            <div class="class-info">
+                                <span class="class-category" data-category="ceramics">Ceramics</span>
+                                <h3>Wheel Throwing Basics</h3>
+
+                                <div class="class-info-text">
+                                    <p class="class-instructor"><strong>Instructor:</strong> James Miller</p>
+                                    <p class="class-date"><strong>Dates:</strong> April 8 - May 27, 2026 (Tuesdays)</p>
+                                    <p class="class-time"><strong>Time:</strong> 6:00 PM - 9:00 PM</p>
+                                    <p class="class-level"><strong>Level:</strong> Beginner/Intermediate</p>
+                                    <p>Master the fundamentals of wheel throwing, including centering, pulling walls,
+                                        and shaping. Includes clay, glazes, and firing.</p>
+                                </div>
+
+                                <div class="class-actions">
+                                    <div>
+                                        <span class="class-price">$295</span>
+                                        <span class="member-price">Members: $265</span>
+                                    </div>
+                                    <div class="paypal-form-wrapper">
+                                        <form action="https://www.paypal.com/donate" method="post" target="_top">
+                                            <input type="hidden" name="hosted_button_id" value="5YPNUVK5GCCJW" />
+                                            <input type="hidden" name="item_name"
+                                                value="Class Registration: Wheel Throwing Basics" />
+                                            <input type="image"
+                                                src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_SM.gif"
+                                                border="0" name="submit"
+                                                title="PayPal - The safer, easier way to pay online!"
+                                                alt="Donate with PayPal button" class="paypal-btn-image" />
+                                            <img alt="" border="0" src="https://www.paypal.com/en_US/i/scr/pixel.gif"
+                                                width="1" height="1" />
+                                        </form>
+                                        <button type="button" class="custom-paypal-btn">
+                                            <i class="fas fa-shopping-cart"></i> Register Now
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Youth Class -->
+                        <div class="class-card" data-category="youth">
+                            <div class="class-img">
+                                <img src="images/youth-art-studio.jpg" alt="Young artists creating art">
+                            </div>
+                            <div class="class-info">
+                                <span class="class-category" data-category="youth">Youth</span>
+                                <h3>Young Artists Studio (Ages 8-12)</h3>
+
+                                <div class="class-info-text">
+                                    <p class="class-instructor"><strong>Instructor:</strong> Sarah Johnson</p>
+                                    <p class="class-date"><strong>Dates:</strong> April 6 - May 25, 2026 (Sundays)</p>
+                                    <p class="class-time"><strong>Time:</strong> 1:00 PM - 3:00 PM</p>
+                                    <p class="class-level"><strong>Level:</strong> All Levels</p>
+                                    <p>Explore various art mediums including drawing, painting, collage, and sculpture
+                                        in a fun, supportive environment.</p>
+                                </div>
+
+                                <div class="class-actions">
+                                    <div>
+                                        <span class="class-price">$180</span>
+                                        <span class="member-price">Members: $160</span>
+                                    </div>
+                                    <div class="paypal-form-wrapper">
+                                        <form action="https://www.paypal.com/donate" method="post" target="_top">
+                                            <input type="hidden" name="hosted_button_id" value="5YPNUVK5GCCJW" />
+                                            <input type="hidden" name="item_name"
+                                                value="Class Registration: Young Artists Studio (Ages 8-12)" />
+                                            <input type="image"
+                                                src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_SM.gif"
+                                                border="0" name="submit"
+                                                title="PayPal - The safer, easier way to pay online!"
+                                                alt="Donate with PayPal button" class="paypal-btn-image" />
+                                            <img alt="" border="0" src="https://www.paypal.com/en_US/i/scr/pixel.gif"
+                                                width="1" height="1" />
+                                        </form>
+                                        <button type="button" class="custom-paypal-btn">
+                                            <i class="fas fa-shopping-cart"></i> Register Now
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Family Workshop -->
+                        <div class="class-card" data-category="family">
+                            <div class="class-img">
+                                <img src="images/family-workshop.jpg" alt="Family art workshop">
+                            </div>
+                            <div class="class-info">
+                                <span class="class-category" data-category="family">Family</span>
+                                <h3>Family Clay Day</h3>
+
+                                <div class="class-info-text">
+                                    <p class="class-instructor"><strong>Instructor:</strong> Maria Rodriguez</p>
+                                    <p class="class-date"><strong>Date:</strong> April 13, 2026</p>
+                                    <p class="class-time"><strong>Time:</strong> 10:00 AM - 12:00 PM</p>
+                                    <p class="class-level"><strong>Level:</strong> All Ages</p>
+                                    <p>A special workshop for families to create together! Each family will create a
+                                        collaborative clay sculpture to take home.</p>
+                                </div>
+
+                                <div class="class-actions">
+                                    <div>
+                                        <span class="class-price">$75 per family</span>
+                                        <span class="member-price">Members: $65</span>
+                                    </div>
+                                    <div class="paypal-form-wrapper">
+                                        <form action="https://www.paypal.com/donate" method="post" target="_top">
+                                            <input type="hidden" name="hosted_button_id" value="5YPNUVK5GCCJW" />
+                                            <input type="hidden" name="item_name"
+                                                value="Class Registration: Family Clay Day" />
+                                            <input type="image"
+                                                src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_SM.gif"
+                                                border="0" name="submit"
+                                                title="PayPal - The safer, easier way to pay online!"
+                                                alt="Donate with PayPal button" class="paypal-btn-image" />
+                                            <img alt="" border="0" src="https://www.paypal.com/en_US/i/scr/pixel.gif"
+                                                width="1" height="1" />
+                                        </form>
+                                        <button type="button" class="custom-paypal-btn">
+                                            <i class="fas fa-shopping-cart"></i> Join Workshop
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Professional Development -->
+                        <div class="class-card" data-category="professional">
+                            <div class="class-img">
+                                <img src="images/professional-class.jpg" alt="Professional development class">
+                            </div>
+                            <div class="class-info">
+                                <span class="class-category" data-category="professional">Professional</span>
+                                <h3>Art Business Essentials</h3>
+
+                                <div class="class-info-text">
+                                    <p class="class-instructor"><strong>Instructor:</strong> David Chen</p>
+                                    <p class="class-date"><strong>Dates:</strong> May 3-4, 2026 (Weekend Intensive)</p>
+                                    <p class="class-time"><strong>Time:</strong> 9:00 AM - 4:00 PM</p>
+                                    <p class="class-level"><strong>Level:</strong> Artists & Creatives</p>
+                                    <p>Learn how to price your work, market yourself, manage finances, and build a
+                                        sustainable art business. Includes portfolio review.</p>
+                                </div>
+
+                                <div class="class-actions">
+                                    <div>
+                                        <span class="class-price">$325</span>
+                                        <span class="member-price">Members: $295</span>
+                                    </div>
+                                    <div class="paypal-form-wrapper">
+                                        <form action="https://www.paypal.com/donate" method="post" target="_top">
+                                            <input type="hidden" name="hosted_button_id" value="5YPNUVK5GCCJW" />
+                                            <input type="hidden" name="item_name"
+                                                value="Class Registration: Art Business Essentials" />
+                                            <input type="image"
+                                                src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_SM.gif"
+                                                border="0" name="submit"
+                                                title="PayPal - The safer, easier way to pay online!"
+                                                alt="Donate with PayPal button" class="paypal-btn-image" />
+                                            <img alt="" border="0" src="https://www.paypal.com/en_US/i/scr/pixel.gif"
+                                                width="1" height="1" />
+                                        </form>
+                                        <button type="button" class="custom-paypal-btn">
+                                            <i class="fas fa-shopping-cart"></i> Enroll Now
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Digital Art Class -->
+                        <div class="class-card" data-category="adult">
+                            <div class="class-img">
+                                <img src="images/digital-art-class.jpg" alt="Digital art class">
+                            </div>
+                            <div class="class-info">
+                                <span class="class-category" data-category="painting">Digital Art</span>
+                                <h3>Digital Illustration Fundamentals</h3>
+
+                                <div class="class-info-text">
+                                    <p class="class-instructor"><strong>Instructor:</strong> Alex Kim</p>
+                                    <p class="class-date"><strong>Dates:</strong> April 10 - May 29, 2026 (Wednesdays)
+                                    </p>
+                                    <p class="class-time"><strong>Time:</strong> 7:00 PM - 9:00 PM</p>
+                                    <p class="class-level"><strong>Level:</strong> Beginner</p>
+                                    <p>Learn digital drawing techniques using industry-standard software. Tablets
+                                        provided. Perfect for aspiring digital artists.</p>
+                                </div>
+
+                                <div class="class-actions">
+                                    <div>
+                                        <span class="class-price">$275</span>
+                                        <span class="member-price">Members: $250</span>
+                                    </div>
+                                    <div class="paypal-form-wrapper">
+                                        <form action="https://www.paypal.com/donate" method="post" target="_top">
+                                            <input type="hidden" name="hosted_button_id" value="5YPNUVK5GCCJW" />
+                                            <input type="hidden" name="item_name"
+                                                value="Class Registration: Digital Illustration Fundamentals" />
+                                            <input type="image"
+                                                src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_SM.gif"
+                                                border="0" name="submit"
+                                                title="PayPal - The safer, easier way to pay online!"
+                                                alt="Donate with PayPal button" class="paypal-btn-image" />
+                                            <img alt="" border="0" src="https://www.paypal.com/en_US/i/scr/pixel.gif"
+                                                width="1" height="1" />
+                                        </form>
+                                        <button type="button" class="custom-paypal-btn">
+                                            <i class="fas fa-shopping-cart"></i> Register Now
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center" style="margin-top: 40px;">
+                        <a href="#" class="btn">View Full Class Schedule</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Summer Camps -->
+        <section id="camps" class="section-light">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Summer Art Camps 2026</h2>
+                    <p>Creative adventures for children and teens</p>
+                </div>
+
+                <div class="camps-grid">
+                    <div class="camp-card">
+                        <div class="camp-header">
+                            <h3>Art Explorers Camp</h3>
+                            <p class="camp-age">Ages 6-9</p>
+                        </div>
+                        <div class="camp-details">
+                            <p><strong>Dates:</strong> June 9-13, 2026</p>
+                            <p><strong>Time:</strong> 9:00 AM - 12:00 PM daily</p>
+                            <p><strong>Theme:</strong> "Under the Sea" - Marine life art projects</p>
+                            <p>Young artists will explore painting, sculpture, and mixed media while learning about
+                                ocean creatures and habitats.</p>
+
+                            <span class="camp-price">$225</span>
+                            <span class="camp-member-price">Members: $200</span>
+
+                            <div class="camp-actions">
+                                <div class="paypal-form-wrapper">
+                                    <form action="https://www.paypal.com/donate" method="post" target="_top">
+                                        <input type="hidden" name="hosted_button_id" value="5YPNUVK5GCCJW" />
+                                        <input type="hidden" name="item_name"
+                                            value="Camp Registration: Art Explorers Camp" />
+                                        <input type="image"
+                                            src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_SM.gif" border="0"
+                                            name="submit" title="PayPal - The safer, easier way to pay online!"
+                                            alt="Donate with PayPal button" class="paypal-btn-image" />
+                                        <img alt="" border="0" src="https://www.paypal.com/en_US/i/scr/pixel.gif"
+                                            width="1" height="1" />
+                                    </form>
+                                    <button type="button" class="custom-paypal-btn">
+                                        <i class="fas fa-shopping-cart"></i> Register for Camp
+                                    </button>
+                                </div>
+                                <a href="#" class="btn btn-small btn-secondary">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="camp-card">
+                        <div class="camp-header">
+                            <h3>Teen Digital Arts Studio</h3>
+                            <p class="camp-age">Ages 13-17</p>
+                        </div>
+                        <div class="camp-details">
+                            <p><strong>Dates:</strong> July 14-18, 2026</p>
+                            <p><strong>Time:</strong> 1:00 PM - 4:00 PM daily</p>
+                            <p><strong>Theme:</strong> Digital Illustration & Animation Basics</p>
+                            <p>Learn digital drawing techniques, character design, and basic animation using
+                                industry-standard software and tablets.</p>
+
+                            <span class="camp-price">$285</span>
+                            <span class="camp-member-price">Members: $255</span>
+
+                            <div class="camp-actions">
+                                <div class="paypal-form-wrapper">
+                                    <form action="https://www.paypal.com/donate" method="post" target="_top">
+                                        <input type="hidden" name="hosted_button_id" value="5YPNUVK5GCCJW" />
+                                        <input type="hidden" name="item_name"
+                                            value="Camp Registration: Teen Digital Arts Studio" />
+                                        <input type="image"
+                                            src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_SM.gif" border="0"
+                                            name="submit" title="PayPal - The safer, easier way to pay online!"
+                                            alt="Donate with PayPal button" class="paypal-btn-image" />
+                                        <img alt="" border="0" src="https://www.paypal.com/en_US/i/scr/pixel.gif"
+                                            width="1" height="1" />
+                                    </form>
+                                    <button type="button" class="custom-paypal-btn">
+                                        <i class="fas fa-shopping-cart"></i> Register for Camp
+                                    </button>
+                                </div>
+                                <a href="#" class="btn btn-small btn-secondary">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="camp-card">
+                        <div class="camp-header">
+                            <h3>Ceramics Camp</h3>
+                            <p class="camp-age">Ages 10-14</p>
+                        </div>
+                        <div class="camp-details">
+                            <p><strong>Dates:</strong> August 4-8, 2026</p>
+                            <p><strong>Time:</strong> 9:00 AM - 12:00 PM daily</p>
+                            <p><strong>Theme:</strong> Handbuilding & Wheel Throwing</p>
+                            <p>Create functional and sculptural ceramics using various handbuilding techniques and
+                                introduction to the pottery wheel.</p>
+
+                            <span class="camp-price">$265</span>
+                            <span class="camp-member-price">Members: $240</span>
+
+                            <div class="camp-actions">
+                                <div class="paypal-form-wrapper">
+                                    <form action="https://www.paypal.com/donate" method="post" target="_top">
+                                        <input type="hidden" name="hosted_button_id" value="5YPNUVK5GCCJW" />
+                                        <input type="hidden" name="item_name"
+                                            value="Camp Registration: Ceramics Camp" />
+                                        <input type="image"
+                                            src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_SM.gif" border="0"
+                                            name="submit" title="PayPal - The safer, easier way to pay online!"
+                                            alt="Donate with PayPal button" class="paypal-btn-image" />
+                                        <img alt="" border="0" src="https://www.paypal.com/en_US/i/scr/pixel.gif"
+                                            width="1" height="1" />
+                                    </form>
+                                    <button type="button" class="custom-paypal-btn">
+                                        <i class="fas fa-shopping-cart"></i> Register for Camp
+                                    </button>
+                                </div>
+                                <a href="#" class="btn btn-small btn-secondary">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center" style="margin-top: 40px;">
+                    <a href="#" class="btn">View All Summer Camps</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Open Studios & Outreach -->
+        <section id="outreach">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Open Studios & Community Outreach</h2>
+                    <p>Engaging with our community through art</p>
+                </div>
+
+                <div class="outreach-content">
+                    <div class="outreach-item">
+                        <div class="outreach-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <div class="outreach-text">
+                            <h3>Open Studio Sessions</h3>
+                            <p><strong>Every Wednesday & Friday, 6-9 PM</strong></p>
+                            <p>Drop-in studio time for artists to work independently in our well-equipped studios. Bring
+                                your own materials and projects. Studio monitors available for assistance.</p>
+                            <p><strong>Fee:</strong> $15/session or $50/month pass (Members: $10/session or $40/month)
+                            </p>
+                            <div class="paypal-form-wrapper">
+                                <form action="https://www.paypal.com/donate" method="post" target="_top">
+                                    <input type="hidden" name="hosted_button_id" value="5YPNUVK5GCCJW" />
+                                    <input type="hidden" name="item_name" value="Open Studio Session" />
+                                    <input type="image"
+                                        src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_SM.gif" border="0"
+                                        name="submit" title="PayPal - The safer, easier way to pay online!"
+                                        alt="Donate with PayPal button" class="paypal-btn-image" />
+                                    <img alt="" border="0" src="https://www.paypal.com/en_US/i/scr/pixel.gif" width="1"
+                                        height="1" />
+                                </form>
+                                <button type="button" class="custom-paypal-btn">
+                                    <i class="fas fa-calendar-day"></i> Book Session
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="outreach-item">
+                        <div class="outreach-icon">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <div class="outreach-text">
+                            <h3>Community Outreach Programs</h3>
+                            <p>We partner with local schools, senior centers, and community organizations to bring art
+                                experiences to underserved populations. Our outreach programs include:</p>
+                            <ul>
+                                <li>Art in Schools - Residency programs in Aurora public schools</li>
+                                <li>Creative Aging - Art classes for seniors at community centers</li>
+                                <li>Art Therapy Workshops - In partnership with local mental health organizations</li>
+                                <li>Public Art Projects - Community mural initiatives</li>
+                            </ul>
+                            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                                <a href="#" class="btn btn-small">Learn About Partnerships</a>
+                                <div class="paypal-form-wrapper">
+                                    <form action="https://www.paypal.com/donate" method="post" target="_top">
+                                        <input type="hidden" name="hosted_button_id" value="5YPNUVK5GCCJW" />
+                                        <input type="hidden" name="item_name" value="Community Outreach Support" />
+                                        <input type="image"
+                                            src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_SM.gif" border="0"
+                                            name="submit" title="PayPal - The safer, easier way to pay online!"
+                                            alt="Donate with PayPal button" class="paypal-btn-image" />
+                                        <img alt="" border="0" src="https://www.paypal.com/en_US/i/scr/pixel.gif"
+                                            width="1" height="1" />
+                                    </form>
+                                    <button type="button" class="custom-paypal-btn support">
+                                        <i class="fas fa-heart"></i> Support Outreach
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="outreach-item">
+                        <div class="outreach-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="outreach-text">
+                            <h3>Scholarships & Financial Aid</h3>
+                            <p>We believe art education should be accessible to everyone. Thanks to generous donors, we
+                                offer need-based scholarships for:</p>
+                            <ul>
+                                <li>Youth classes and camps</li>
+                                <li>Adult continuing education</li>
+                                <li>Summer intensive programs</li>
+                            </ul>
+                            <p>Applications are reviewed on a rolling basis. Contact our Education Director for more
+                                information.</p>
+                            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                                <a href="scholarship-application.html" class="btn btn-small">
+                                    <i class="fas fa-file-alt"></i> Apply for Scholarship
+                                </a>
+                                <div class="paypal-form-wrapper">
+                                    <form action="https://www.paypal.com/donate" method="post" target="_top">
+                                        <input type="hidden" name="hosted_button_id" value="5YPNUVK5GCCJW" />
+                                        <input type="hidden" name="item_name" value="Scholarship Fund Donation" />
+                                        <input type="image"
+                                            src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_SM.gif" border="0"
+                                            name="submit" title="PayPal - The safer, easier way to pay online!"
+                                            alt="Donate with PayPal button" class="paypal-btn-image" />
+                                        <img alt="" border="0" src="https://www.paypal.com/en_US/i/scr/pixel.gif"
+                                            width="1" height="1" />
+                                    </form>
+                                    <button type="button" class="custom-paypal-btn donate">
+                                        <i class="fas fa-graduation-cap"></i> Fund a Scholarship
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            loadComponent('header', 'header.html');
+            loadComponent('footer', 'footer.html');
+            setActiveNav();
+
+            // Class category filtering
+            const categoryTabs = document.querySelectorAll('.category-tab');
+            const classCards = document.querySelectorAll('.class-card');
+
+            categoryTabs.forEach(tab => {
+                tab.addEventListener('click', function () {
+                    // Remove active class from all tabs
+                    categoryTabs.forEach(t => t.classList.remove('active'));
+
+                    // Add active class to clicked tab
+                    this.classList.add('active');
+
+                    const category = this.getAttribute('data-category');
+
+                    // Show/hide class cards based on category
+                    classCards.forEach(card => {
+                        if (category === 'all' || card.getAttribute('data-category') === category) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // Make custom PayPal buttons trigger the form submission
+            document.querySelectorAll('.paypal-form-wrapper .custom-paypal-btn').forEach(button => {
+                button.addEventListener('click', function () {
+                    const form = this.closest('.paypal-form-wrapper').querySelector('form');
+                    const submitButton = form.querySelector('input[type="image"]');
+
+                    // Trigger click on the hidden PayPal submit button
+                    if (submitButton) {
+                        submitButton.click();
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

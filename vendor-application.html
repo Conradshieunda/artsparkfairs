@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Application - Artspark Fairs</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Open+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        /* Vendor Application Specific Styles */
+        .vendor-hero {
+            background: linear-gradient(rgba(154, 43, 110, 0.9), rgba(26, 26, 46, 0.85));
+            color: var(--white);
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .vendor-hero h1 {
+            color: var(--white);
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+
+        .vendor-hero .tagline {
+            color: var(--secondary-color);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .application-form-container {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 40px;
+            margin-top: 40px;
+        }
+
+        .form-section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid var(--gray);
+        }
+
+        .form-section:last-child {
+            border-bottom: none;
+        }
+
+        .form-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--gray);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="url"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--gray);
+            border-radius: var(--border-radius);
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: var(--white);
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(154, 43, 110, 0.1);
+        }
+
+        .form-help {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 5px;
+        }
+
+        .checkbox-group,
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .checkbox-item,
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        input[type="checkbox"],
+        input[type="radio"] {
+            width: 18px;
+            height: 18px;
+        }
+
+        .booth-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .booth-option {
+            background-color: var(--light-color);
+            border: 2px solid var(--gray);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .booth-option:hover {
+            border-color: var(--primary-color);
+            background-color: rgba(154, 43, 110, 0.05);
+        }
+
+        .booth-option.selected {
+            border-color: var(--primary-color);
+            background-color: rgba(154, 43, 110, 0.1);
+            box-shadow: 0 4px 12px rgba(154, 43, 110, 0.15);
+        }
+
+        .booth-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 10px 0;
+        }
+
+        .booth-features {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 10px;
+        }
+
+        .price-summary {
+            background-color: var(--light-color);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .summary-total {
+            border-top: 2px solid var(--gray);
+            padding-top: 15px;
+            margin-top: 15px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .file-upload {
+            border: 2px dashed var(--gray);
+            border-radius: var(--border-radius);
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .file-upload:hover {
+            border-color: var(--primary-color);
+            background-color: rgba(154, 43, 110, 0.05);
+        }
+
+        .file-upload i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .file-list {
+            margin-top: 20px;
+        }
+
+        .file-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--light-color);
+            padding: 10px 15px;
+            border-radius: var(--border-radius);
+            margin-bottom: 10px;
+        }
+
+        .remove-file {
+            color: #e74c3c;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .submit-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .submit-btn:hover {
+            background-color: #8a276b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(154, 43, 110, 0.3);
+        }
+
+        .submit-btn:disabled {
+            background-color: var(--gray);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        }
+
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin: 20px 0;
+            display: none;
+        }
+
+        .success-message.active {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .application-form-container {
+                padding: 20px;
+            }
+
+            .booth-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <main>
+        <!-- Vendor Application Hero -->
+        <section class="vendor-hero">
+            <div class="container">
+                <h1 id="hero-title">Vendor Application</h1>
+                <p class="tagline" id="hero-tagline">Artspark Fairs Events</p>
+                <p>Apply to showcase your work at our premier art festivals and markets. Free application process.</p>
+            </div>
+        </section>
+
+        <!-- Application Form -->
+        <section>
+            <div class="container">
+                <div class="application-form-container">
+                    <!-- Success Message (Hidden by default) -->
+                    <div id="successMessage" class="success-message">
+                        <h3><i class="fas fa-check-circle"></i> Application Submitted!</h3>
+                        <p>Your application has been received. We'll review it and contact you soon.</p>
+                    </div>
+
+                    <form id="vendorForm" enctype="multipart/form-data">
+                        <!-- Vendor Information -->
+                        <div class="form-section">
+                            <h3>Vendor Information</h3>
+
+                            <!-- Event Selection -->
+                            <div class="form-group">
+                                <label for="eventName">Select Event <span class="required">*</span></label>
+                                <!-- Update the Event Selection dropdown in vendor-application.html -->
+                                <select id="eventName" name="eventName" required>
+                                    <option value="">-- Choose a Festival --</option>
+                                    <option value="scottsdale-arts-craft-market-2026">2026 Scottsdale Arts & Craft
+                                        Market</option>
+                                    <option value="mesa-spring-craft-show-2026">2026 Mesa Spring Craft Show</option>
+                                    <option value="gold-canyon-spring-art-show-2026">2026 Gold Canyon Spring Art Show
+                                    </option>
+                                    <option value="tucson-back-to-school-market-2026">2026 Tucson Back To School Craft
+                                        and Vendor Market</option>
+                                </select>
+                                <p class="form-help">Please select which event you are applying for.</p>
+                                <p id="deadline-info" class="form-help"><strong>Application Deadline:</strong> Please
+                                    select an event</p>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="businessName">Business/Artist Name <span
+                                            class="required">*</span></label>
+                                    <input type="text" id="businessName" name="businessName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="vendorType">Vendor Type <span class="required">*</span></label>
+                                    <select id="vendorType" name="vendorType" required>
+                                        <option value="">Select type</option>
+                                        <option value="artist">Artist/Craftsman</option>
+                                        <option value="food">Food Vendor</option>
+                                        <option value="nonprofit">Non-Profit Organization</option>
+                                        <option value="commercial">Commercial Vendor</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="contactPerson">Contact Person <span class="required">*</span></label>
+                                    <input type="text" id="contactPerson" name="contactPerson" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Phone Number <span class="required">*</span></label>
+                                    <input type="tel" id="phone" name="phone" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="email">Email Address <span class="required">*</span></label>
+                                    <input type="email" id="email" name="email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="website">Website/Portfolio</label>
+                                    <input type="url" id="website" name="website" placeholder="https://">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="businessAddress">Business Address <span class="required">*</span></label>
+                                <textarea id="businessAddress" name="businessAddress" rows="3" required></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Product Information -->
+                        <div class="form-section">
+                            <h3>Product Information</h3>
+                            <div class="form-group">
+                                <label>Product Categories <span class="required">*</span></label>
+                                <div class="checkbox-group">
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="category_painting" name="categories[]"
+                                            value="painting">
+                                        <label for="category_painting">Painting & Drawing</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="category_sculpture" name="categories[]"
+                                            value="sculpture">
+                                        <label for="category_sculpture">Sculpture & 3D Art</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="category_photography" name="categories[]"
+                                            value="photography">
+                                        <label for="category_photography">Photography</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="category_ceramics" name="categories[]"
+                                            value="ceramics">
+                                        <label for="category_ceramics">Ceramics & Pottery</label>
+                                    </div>
+
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="category_jewelry" name="categories[]"
+                                            value="jewelry">
+                                        <label for="category_jewelry">Jewelry</label>
+                                    </div>
+                                </div>
+
+
+
+
+
+                                <!-- New categories -->
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="category_fine_arts" name="categories[]"
+                                        value="fine_arts">
+                                    <label for="category_fine_arts">Fine Arts</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="category_upcycled_clothing" name="categories[]"
+                                        value="upcycled_clothing">
+                                    <label for="category_upcycled_clothing">Artistic Up-cycled Clothing and
+                                        Accessories</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="category_bath_body" name="categories[]"
+                                        value="bath_body">
+                                    <label for="category_bath_body">Bath & Body Products</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="category_books" name="categories[]" value="books">
+                                    <label for="category_books">Books & Literature</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="category_fashion" name="categories[]" value="fashion">
+                                    <label for="category_fashion">Clothing & Accessories Fashion</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="category_home_decor" name="categories[]"
+                                        value="home_decor">
+                                    <label for="category_home_decor">Home: Decor & Housewares</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="category_kids" name="categories[]" value="kids">
+                                    <label for="category_kids">Kids: Clothes, Accessories or Games</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="category_aromatherapy" name="categories[]"
+                                        value="aromatherapy">
+                                    <label for="category_aromatherapy">Oils, Scents or Aromatherapy</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="category_plants" name="categories[]" value="plants">
+                                    <label for="category_plants">Plants, Succulents & Flowers</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="category_music" name="categories[]" value="music">
+                                    <label for="category_music">Record Vinyls & Music</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="category_vintage" name="categories[]" value="vintage">
+                                    <label for="category_vintage">Vintage: Clothing, Accessories & Collectibles</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="category_nonprofit" name="categories[]"
+                                        value="nonprofit">
+                                    <label for="category_nonprofit">Non-Profit</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="category_other" name="categories[]" value="other">
+                                    <label for="category_other">Other</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="productDescription">Product/Artwork Description <span
+                                    class="required">*</span></label>
+                            <textarea id="productDescription" name="productDescription" rows="4" required
+                                placeholder="Please describe your products/artwork, materials used, techniques, etc."></textarea>
+                            <div class="form-help">Maximum 500 characters</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="priceRange">Price Range of Items</label>
+                            <input type="text" id="priceRange" name="priceRange" placeholder="e.g., $25 - $500">
+                        </div>
+                </div>
+
+                <!-- Booth Selection -->
+                <div class="form-section">
+                    <h3>Booth Selection</h3>
+                    <div class="form-group">
+                        <label>Select Booth Size <span class="required">*</span></label>
+                        <div class="booth-options">
+                            <div class="booth-option" data-size="10x10" data-price="200">
+                                <h4>10' x 10' Standard</h4>
+                                <div class="booth-price">$200</div>
+                                <p>Single space for one vendor</p>
+                                <div class="booth-features">
+                                    • 10x10 space<br>
+                                    • Basic electricity<br>
+                                    • Vendor listing in program
+                                </div>
+                            </div>
+                            <div class="booth-option" data-size="10x20" data-price="350">
+                                <h4>10' x 20' Premium</h4>
+                                <div class="booth-price">$350</div>
+                                <p>Double space for larger displays</p>
+                                <div class="booth-features">
+                                    • 10x20 space<br>
+                                    • Premium location<br>
+                                    • Enhanced electricity<br>
+                                    • Featured vendor listing
+                                </div>
+                            </div>
+                            <div class="booth-option" data-size="20x20" data-price="500">
+                                <h4>20' x 20' Corner</h4>
+                                <div class="booth-price">$500</div>
+                                <p>Corner booth for maximum visibility</p>
+                                <div class="booth-features">
+                                    • Corner location<br>
+                                    • Maximum exposure<br>
+                                    • Full electricity<br>
+                                    • Featured promotion
+                                </div>
+                            </div>
+                        </div>
+                        <input type="hidden" id="boothSize" name="boothSize" required>
+                        <input type="hidden" id="boothPrice" name="boothPrice" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="boothNeeds">Additional Booth Needs</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="need_tables" name="needs[]" value="tables">
+                                <label for="need_tables">Additional Tables ($15 each)</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="need_chairs" name="needs[]" value="chairs">
+                                <label for="need_chairs">Additional Chairs ($8 each)</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="need_tent" name="needs[]" value="tent">
+                                <label for="need_tent">Tent Rental ($35)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="price-summary">
+                        <h4>Estimated Costs (If Accepted)</h4>
+                        <div class="summary-item">
+                            <span>Booth Fee:</span>
+                            <span id="summaryBooth">$0</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Additional Items:</span>
+                            <span id="summaryAddons">$0</span>
+                        </div>
+                        <div class="summary-item summary-total">
+                            <span>Total (if accepted):</span>
+                            <span id="summaryTotal">$0</span>
+                        </div>
+                        <p style="color: #666; font-size: 0.9rem; margin-top: 10px;">
+                            <i class="fas fa-info-circle"></i> No payment required now. Fees due only if
+                            accepted.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Uploads -->
+                <div class="form-section">
+                    <h3>Supporting Materials</h3>
+                    <div class="form-group">
+                        <label>Business/Artist Images <span class="required">*</span></label>
+                        <p class="form-help">Upload 3-5 high-quality images of your products/artwork (JPG or
+                            PNG, max 5MB each)</p>
+                        <div class="file-upload" id="imageUpload">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Click to upload images or drag and drop</p>
+                            <p class="form-help">Maximum 5 files</p>
+                        </div>
+                        <div class="file-list" id="imageList"></div>
+                        <input type="file" id="imageInput" accept="image/*" multiple style="display: none;">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="artistStatement">Artist/Business Statement</label>
+                        <textarea id="artistStatement" name="artistStatement" rows="4"
+                            placeholder="Tell us about your artistic journey, inspiration, or business philosophy"></textarea>
+                        <div class="form-help">Optional, but recommended for juried review</div>
+                    </div>
+                </div>
+
+                <!-- Submit Section -->
+                <div class="form-section">
+                    <div class="form-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="termsAgreement" name="termsAgreement" required>
+                            <label for="termsAgreement">I have reviewed my application and agree to the terms
+                                and conditions <span class="required">*</span></label>
+                        </div>
+                    </div>
+                    <div style="text-align: center;">
+                        <button type="button" id="submitApplicationBtn" class="submit-btn">
+                            <i class="fas fa-paper-plane"></i> Submit Free Application
+                        </button>
+                        <p class="form-help" style="margin-top: 15px;">
+                            Submit your application for review. No payment required.
+                        </p>
+                    </div>
+                </div>
+                </form>
+            </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Enhanced vendor application script with base64 image handling
+        document.addEventListener('DOMContentLoaded', function () {
+            console.log('Vendor application loaded (enhanced version)');
+
+            // Event Data
+            const EVENT_DATA = {
+                'aurora-arts-festival-2026': {
+                    name: 'Aurora Arts Festival 2026',
+                    boothPrices: { '10x10': 200, '10x20': 350, '20x20': 500 },
+                    deadline: 'January 31, 2026'
+                },
+                'southwest-holiday-craft-fair-2026': {
+                    name: 'Southwest Holiday Craft Fair 2026',
+                    boothPrices: { '10x10': 200, '10x20': 350, '20x20': 500 },
+                    deadline: 'July 15, 2026'
+                },
+                'spring-makers-market-2026': {
+                    name: 'Spring Maker\'s Market 2026',
+                    boothPrices: { '10x10': 200, '10x20': 350, '20x20': 500 },
+                    deadline: 'March 1, 2026'
+                },
+                'contemporary-art-show-2026': {
+                    name: 'Contemporary Art Show 2026',
+                    boothPrices: { '10x10': 200, '10x20': 350, '20x20': 500 },
+                    deadline: 'May 31, 2026'
+                }
+            };
+
+            let uploadedFiles = [];
+            let uploadedImagesBase64 = []; // Store base64 strings instead of files
+
+            // 1. Event Selection
+            const eventSelect = document.getElementById('eventName');
+            function initEventSelection() {
+                if (eventSelect) {
+                    eventSelect.addEventListener('change', function () {
+                        const selectedEvent = this.value;
+
+                        if (selectedEvent && EVENT_DATA[selectedEvent]) {
+                            const eventData = EVENT_DATA[selectedEvent];
+
+                            // Update hero
+                            const heroTitle = document.getElementById('hero-title');
+                            const heroTagline = document.getElementById('hero-tagline');
+                            if (heroTitle) heroTitle.textContent = `Vendor Application - ${eventData.name}`;
+                            if (heroTagline) heroTagline.textContent = eventData.name;
+
+                            // Update deadline
+                            const deadlineInfo = document.getElementById('deadline-info');
+                            if (deadlineInfo) {
+                                deadlineInfo.innerHTML = `<strong>Application Deadline:</strong> ${eventData.deadline}`;
+                            }
+
+                            // Update booth prices
+                            document.querySelectorAll('.booth-option').forEach(option => {
+                                const size = option.getAttribute('data-size');
+                                const price = eventData.boothPrices[size];
+                                if (price) {
+                                    option.querySelector('.booth-price').textContent = `$${price}`;
+                                    option.setAttribute('data-price', price);
+                                }
+                            });
+
+                            // Reset booth selection
+                            resetBoothSelection();
+                        }
+                    });
+                }
+            }
+
+            // 2. Booth Selection
+            function initBoothSelection() {
+                document.querySelectorAll('.booth-option').forEach(option => {
+                    option.addEventListener('click', function () {
+                        // Remove selected class from all
+                        document.querySelectorAll('.booth-option').forEach(opt => {
+                            opt.classList.remove('selected');
+                        });
+
+                        // Add selected to clicked
+                        this.classList.add('selected');
+
+                        // Update hidden inputs
+                        const size = this.getAttribute('data-size');
+                        const price = this.getAttribute('data-price');
+                        document.getElementById('boothSize').value = size;
+                        document.getElementById('boothPrice').value = price;
+
+                        updatePriceSummary();
+                    });
+                });
+            }
+
+            function resetBoothSelection() {
+                document.querySelectorAll('.booth-option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                document.getElementById('boothSize').value = '';
+                document.getElementById('boothPrice').value = '';
+                updatePriceSummary();
+            }
+
+            // 3. File Upload Handler - Convert to base64
+            function initFileUpload() {
+                const imageUpload = document.getElementById('imageUpload');
+                const imageInput = document.getElementById('imageInput');
+                const imageList = document.getElementById('imageList');
+
+                if (imageUpload && imageInput) {
+                    imageUpload.addEventListener('click', () => imageInput.click());
+
+                    imageInput.addEventListener('change', function (e) {
+                        const files = Array.from(e.target.files);
+
+                        // Clear previous
+                        uploadedFiles = [];
+                        uploadedImagesBase64 = [];
+                        imageList.innerHTML = '';
+
+                        // Process each file
+                        files.forEach((file, index) => {
+                            // Check file size
+                            if (file.size > 2 * 1024 * 1024) { // 2MB limit for base64
+                                alert(`File "${file.name}" is too large (max 2MB for base64)`);
+                                return;
+                            }
+
+                            // Check file type
+                            if (!file.type.match('image.*')) {
+                                alert(`File "${file.name}" is not an image`);
+                                return;
+                            }
+
+                            uploadedFiles.push(file);
+
+                            // Convert to base64
+                            const reader = new FileReader();
+                            reader.onload = function (e) {
+                                uploadedImagesBase64.push({
+                                    name: file.name,
+                                    type: file.type,
+                                    size: file.size,
+                                    data: e.target.result.split(',')[1] // Remove data:image/... prefix
+                                });
+
+                                // Update file list display
+                                const fileItem = document.createElement('div');
+                                fileItem.className = 'file-item';
+                                fileItem.innerHTML = `
+                                <span>${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)</span>
+                                <button class="remove-file" data-index="${index}">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            `;
+
+                                imageList.appendChild(fileItem);
+
+                                // Remove functionality
+                                fileItem.querySelector('.remove-file').addEventListener('click', function () {
+                                    const removeIndex = parseInt(this.getAttribute('data-index'));
+                                    uploadedFiles.splice(removeIndex, 1);
+                                    uploadedImagesBase64.splice(removeIndex, 1);
+                                    fileItem.remove();
+                                });
+                            };
+                            reader.readAsDataURL(file);
+                        });
+                    });
+                }
+            }
+
+            // 4. Price Summary
+            function updatePriceSummary() {
+                const boothPrice = parseInt(document.getElementById('boothPrice').value) || 0;
+
+                // Calculate addons
+                let addonsTotal = 0;
+                const addonPrices = {
+                    'tables': 15, 'chairs': 8, 'tent': 35
+                };
+
+                document.querySelectorAll('input[name="needs[]"]:checked').forEach(checkbox => {
+                    const value = checkbox.value;
+                    if (addonPrices[value]) {
+                        addonsTotal += addonPrices[value];
+                    }
+                });
+
+                // Update summary display
+                const summaryBooth = document.getElementById('summaryBooth');
+                const summaryAddons = document.getElementById('summaryAddons');
+                const summaryTotal = document.getElementById('summaryTotal');
+
+                if (summaryBooth) summaryBooth.textContent = `$${boothPrice}`;
+                if (summaryAddons) summaryAddons.textContent = `$${addonsTotal}`;
+                if (summaryTotal) {
+                    const total = boothPrice + addonsTotal;
+                    summaryTotal.textContent = `$${total}`;
+                }
+            }
+
+            // 5. Form Validation
+            function validateForm() {
+                // Check event selection
+                if (!eventSelect.value) {
+                    showAlert('Please select an event.', 'error');
+                    eventSelect.focus();
+                    return false;
+                }
+
+                // Check booth selection
+                const boothSize = document.getElementById('boothSize').value;
+                if (!boothSize) {
+                    showAlert('Please select a booth size.', 'error');
+                    return false;
+                }
+
+                // Check uploaded files
+                if (uploadedFiles.length < 3) {
+                    showAlert('Please upload at least 3 images of your products.', 'error');
+                    return false;
+                }
+
+                return true;
+            }
+
+            // 6. Main Submit Function
+            async function submitVendorApplication() {
+                // Validate form
+                if (!validateForm()) {
+                    return;
+                }
+
+                // Check terms
+                const termsCheckbox = document.getElementById('termsAgreement');
+                if (!termsCheckbox.checked) {
+                    alert('You must agree to the terms and conditions');
+                    termsCheckbox.focus();
+                    return;
+                }
+
+                // Show loading
+                const submitBtn = document.getElementById('submitApplicationBtn');
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+
+                try {
+                    // Prepare form data as JSON (not FormData)
+                    const formData = {
+                        businessName: document.getElementById('businessName').value,
+                        eventName: document.getElementById('eventName').value,
+                        vendorType: document.getElementById('vendorType').value,
+                        contactPerson: document.getElementById('contactPerson').value,
+                        phone: document.getElementById('phone').value,
+                        email: document.getElementById('email').value,
+                        website: document.getElementById('website').value || '',
+                        businessAddress: document.getElementById('businessAddress').value,
+                        productDescription: document.getElementById('productDescription').value,
+                        priceRange: document.getElementById('priceRange').value || '',
+                        boothSize: document.getElementById('boothSize').value,
+                        boothPrice: document.getElementById('boothPrice').value,
+                        needs: Array.from(document.querySelectorAll('input[name="needs[]"]:checked')).map(cb => cb.value),
+                        categories: Array.from(document.querySelectorAll('input[name="categories[]"]:checked')).map(cb => cb.value),
+                        artistStatement: document.getElementById('artistStatement').value || '',
+                        // Send base64 images (truncated for large files)
+                        images: uploadedImagesBase64.slice(0, 3).map(img => ({
+                            name: img.name,
+                            type: img.type,
+                            size: img.size,
+                            data: img.data.substring(0, 50000) // Limit size for API
+                        }))
+                    };
+
+                    console.log('Submitting application with', formData.images.length, 'images');
+
+                    // Test server connection first
+                    console.log('Testing server connection...');
+                    try {
+                        const testResponse = await fetch('https://artspark-api.onrender.com/api/test');
+                        if (!testResponse.ok) {
+                            throw new Error('Server is not responding');
+                        }
+                    } catch (testError) {
+                        console.warn('Server test failed, using fallback:', testError);
+                        saveToLocalStorage(formData);
+                        showSuccessMessage(formData, true);
+                        return;
+                    }
+
+                    // Submit to backend
+                    const response = await fetch('https://artspark-api.onrender.com/api/vendor', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(formData)
+                    });
+
+                    console.log('Response status:', response.status);
+
+                    if (response.ok) {
+                        const result = await response.json();
+                        console.log('Success:', result);
+
+                        // Show success
+                        showSuccessMessage(result, false);
+
+                        // Reset form
+                        document.getElementById('vendorForm').reset();
+                        uploadedFiles = [];
+                        uploadedImagesBase64 = [];
+                        document.getElementById('imageList').innerHTML = '';
+                        resetBoothSelection();
+
+                    } else {
+                        const errorText = await response.text();
+                        console.error('Server error:', errorText);
+
+                        // Fallback to localStorage
+                        saveToLocalStorage(formData);
+                        showSuccessMessage(formData, true);
+                    }
+
+                } catch (error) {
+                    console.error('Submission error:', error);
+
+                    // Fallback to localStorage
+                    saveToLocalStorage({
+                        businessName: document.getElementById('businessName').value,
+                        eventName: document.getElementById('eventName').value,
+                        email: document.getElementById('email').value,
+                        phone: document.getElementById('phone').value,
+                        timestamp: new Date().toISOString()
+                    });
+
+                    showSuccessMessage({
+                        id: 'local-' + Date.now(),
+                        data: {
+                            businessName: document.getElementById('businessName').value,
+                            eventName: document.getElementById('eventName').value,
+                            status: 'Saved Locally'
+                        },
+                        imageCount: uploadedFiles.length
+                    }, true);
+
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit Free Application';
+                }
+            }
+
+            // Fallback: Save to localStorage
+            function saveToLocalStorage(formData) {
+                const application = {
+                    id: 'local-' + Date.now(),
+                    timestamp: new Date().toISOString(),
+                    businessName: formData.businessName || document.getElementById('businessName').value,
+                    eventName: formData.eventName || document.getElementById('eventName').value,
+                    contactPerson: formData.contactPerson || document.getElementById('contactPerson').value,
+                    email: formData.email || document.getElementById('email').value,
+                    phone: formData.phone || document.getElementById('phone').value,
+                    boothSize: formData.boothSize || document.getElementById('boothSize').value,
+                    imageCount: uploadedFiles.length,
+                    savedAt: new Date().toLocaleString()
+                };
+
+                try {
+                    const savedApps = JSON.parse(localStorage.getItem('artspark_vendors') || '[]');
+                    savedApps.push(application);
+                    localStorage.setItem('artspark_vendors', JSON.stringify(savedApps));
+                    console.log('Saved to localStorage:', application);
+                } catch (e) {
+                    console.log('Could not save to localStorage');
+                }
+            }
+
+            // Success Message
+            function showSuccessMessage(result, isLocal = false) {
+                const successHTML = `
+                <div id="successMessage" class="success-message active" style="
+                    background: #d4edda;
+                    color: #155724;
+                    padding: 25px;
+                    border-radius: 10px;
+                    margin: 20px 0;
+                    border-left: 5px solid #28a745;
+                ">
+                    <h3 style="margin-top: 0;">
+                        <i class="fas fa-check-circle" style="color: #28a745;"></i>
+                        Application ${isLocal ? 'Saved Locally' : 'Submitted Successfully'}!
+                    </h3>
+                    <p><strong>Application ID:</strong> ${result.id || 'local-' + Date.now()}</p>
+                    <p><strong>Business Name:</strong> ${result.data?.businessName || result.businessName}</p>
+                    <p><strong>Event:</strong> ${result.data?.eventName || result.eventName}</p>
+                    <p><strong>Status:</strong> ${result.data?.status || (isLocal ? 'Saved Locally' : 'Submitted')}</p>
+                    <p><strong>Images Uploaded:</strong> ${result.imageCount || uploadedFiles.length}</p>
+                    ${isLocal ? '<p><em><i class="fas fa-exclamation-triangle"></i> Note: Application saved locally due to connection issues</em></p>' : ''}
+                    <hr style="margin: 15px 0;">
+                    <p>Thank you for your application! We will review it and contact you soon.</p>
+                    <p><em>No payment is required at this time.</em></p>
+                </div>
+            `;
+
+                const formContainer = document.querySelector('.application-form-container');
+                const existingSuccess = document.getElementById('successMessage');
+
+                if (existingSuccess) {
+                    existingSuccess.outerHTML = successHTML;
+                } else {
+                    formContainer.insertAdjacentHTML('afterbegin', successHTML);
+                }
+
+                document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth' });
+            }
+
+            // Helper function
+            function showAlert(message, type = 'info') {
+                alert(message);
+            }
+
+            // Initialize everything
+            initEventSelection();
+            initBoothSelection();
+            initFileUpload();
+
+            // Update submit button
+            const submitBtn = document.getElementById('submitApplicationBtn');
+            if (submitBtn) {
+                submitBtn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    submitVendorApplication();
+                });
+            }
+
+            // Listen for checkbox changes
+            document.querySelectorAll('input[name="needs[]"]').forEach(checkbox => {
+                checkbox.addEventListener('change', updatePriceSummary);
+            });
+
+            // Initial price update
+            updatePriceSummary();
+        });
+    </script>
+</body>
+
+</html>

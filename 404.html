@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Not Found - Artspark Fairs</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .error-section {
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .error-code {
+            font-size: 8rem;
+            color: var(--primary-color);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .error-msg {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header"></div>
+    <main class="error-section">
+        <div class="container">
+            <div class="error-code">404</div>
+            <h2 class="error-msg">Oops! The page you're looking for doesn't exist.</h2>
+            <p>It might have been moved, or the link is broken.</p>
+            <div style="margin-top: 30px;">
+                <a href="index.html" class="btn">Return Home</a>
+                <a href="events.html" class="btn btn-secondary">Browse Events</a>
+            </div>
+        </div>
+    </main>
+    <div id="footer"></div>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadComponent('header', 'header.html');
+            loadComponent('footer', 'footer.html');
+        });
+    </script>
+</body>
+
+</html>

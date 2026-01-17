@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events - Artspark Fairs</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Open+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        /* Additional Event-specific Styles */
+        .event-hero {
+            background: linear-gradient(rgba(154, 43, 110, 0.85), rgba(242, 162, 12, 0.8)), url('../images/events-hero.jpg');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .event-hero h1 {
+            color: var(--white);
+            font-size: 3.2rem;
+            margin-bottom: 15px;
+        }
+
+        .event-hero .tagline {
+            font-size: 2rem;
+            color: var(--white);
+            margin-bottom: 30px;
+        }
+
+        .major-event {
+            margin-bottom: 80px;
+            border-bottom: 2px solid var(--gray);
+            padding-bottom: 60px;
+        }
+
+        .major-event:last-child {
+            border-bottom: none;
+        }
+
+        .event-header {
+            margin-bottom: 40px;
+        }
+
+        .event-title-block {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 25px 30px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+        }
+
+        .event-title-block h2 {
+            color: var(--white);
+            margin-bottom: 10px;
+        }
+
+        .event-date-location {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        .event-date,
+        .event-location {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .event-date i,
+        .event-location i {
+            color: var(--primary-color);
+        }
+
+        .event-details-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .event-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .event-highlights {
+            background-color: var(--light-color);
+            padding: 25px;
+            border-radius: var(--border-radius);
+        }
+
+        .event-highlights h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .event-highlights ul {
+            list-style: none;
+        }
+
+        .event-highlights li {
+            margin-bottom: 15px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .event-highlights li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        .artist-application {
+            background-color: var(--secondary-color);
+            color: var(--dark-color);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-top: 30px;
+        }
+
+        .artist-application h3 {
+            color: var(--dark-color);
+            margin-bottom: 15px;
+        }
+
+        .event-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .event-type-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            background-color: var(--secondary-color);
+            color: var(--dark-color);
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .event-img-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .gallery-img {
+            height: 200px;
+            background-color: #ddd;
+            border-radius: var(--border-radius);
+            background-size: cover;
+            background-position: center;
+        }
+
+        .upcoming-events-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .upcoming-event-item {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: var(--box-shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .upcoming-event-info h3 {
+            margin-bottom: 10px;
+        }
+
+        .upcoming-event-date {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        /* Event Details Animation */
+        .event-details-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, margin-top 0.3s ease;
+            margin-top: 0;
+        }
+
+        .event-details-content.active {
+            max-height: 500px;
+            margin-top: 20px;
+        }
+
+        .event-details-grid-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            background-color: var(--light-color);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-top: 15px;
+        }
+
+        .event-details-section h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .event-details-section ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .event-details-section li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .event-details-section li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        .details-toggle-btn {
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 0;
+            margin-top: 10px;
+        }
+
+        .details-toggle-btn i {
+            transition: transform 0.3s ease;
+        }
+
+        .details-toggle-btn.active i {
+            transform: rotate(180deg);
+        }
+
+        @media (max-width: 768px) {
+            .event-details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .event-img-gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .upcoming-event-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .upcoming-event-actions {
+                margin-top: 15px;
+            }
+
+            .event-details-grid-inner {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <main>
+        <!-- Events Hero -->
+        <section class="event-hero">
+            <div class="container">
+                <h1>Events</h1>
+                <p class="tagline">Celebrating Art & Community in Arizona</p>
+                <p>Join us for unforgettable art experiences, festivals, exhibitions, and community gatherings
+                    throughout the year.</p>
+            </div>
+        </section>
+
+        <!-- 2026 Scottsdale Arts & Craft Market (Major Event 1 - Art Show) -->
+        <section id="arts-festival">
+            <div class="container">
+                <div class="major-event">
+                    <div class="event-header">
+                        <span class="event-type-badge">Art Show</span>
+                        <span class="event-type-badge">Outdoor Festival</span>
+                        <span class="event-type-badge">Juried Exhibition</span>
+
+                        <div class="event-title-block">
+                            <h2>2026 Scottsdale Arts & Craft Market</h2>
+                            <p>Presented by Artspark Fairs </p>
+                        </div>
+
+                        <div class="event-date-location">
+                            <div class="event-date">
+                                <i class="far fa-calendar-alt"></i>
+                                <span> Friday - Sunday, March 6 - 8, 2026</span>
+                            </div>
+                            <div class="event-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Chaparral Park,5401 Hayden Road, Scottsdale, AZ</span>
+                            </div>
+                        </div>
+
+                        <p><strong>Time:</strong> 10:00 AM - 6:00 PM daily | <strong>Admission:</strong> Free |
+                            <strong>Rain or Shine!</strong>
+                        </p>
+                    </div>
+
+                    <div class="event-details-grid">
+                        <div class="event-description">
+                            <p>Get ready to celebrate creativity, community, and craftsmanship at the 2026 Scottsdale
+                                Arts & Crafts Market a vibrant outdoor event bringing together talented local artisans,
+                                independent makers, and lovers of handmade goods from across Arizona and beyond.
+
+                                Join us for an inspiring three-day experience filled with art, shopping, and discovery.
+                                Explore a curated collection of one-of-a-kind creations, all crafted with passion and
+                                skill. From home décor and jewelry to ceramics, textiles, and specialty goods, there's
+                                something unique waiting for everyone.This premier
+                                event attracts over 5,000 visitors annually and features:</p>
+
+                            <ul>
+                                <li>150+ artist booths featuring painting, sculpture, photography, ceramics, jewelry,
+                                    and more</li>
+                                <li>Live art demonstrations and interactive installations</li>
+                                <li>Children's Creative Corner with hands-on art activities</li>
+                                <li>Live music performances on two stages</li>
+                                <li>Gourmet food trucks and local craft beverages</li>
+                                <li>Artist talks and panel discussions throughout the weekend</li>
+                            </ul>
+
+                            <div class="artist-application">
+                                <h3>Call for Artists</h3>
+                                <p>Applications are now open for the 2026 Scottsdale Arts & Crafts Market. Juried by a
+                                    panel of art
+                                    professionals. Application deadline: January 31, 2026.</p>
+                                <div class="event-actions">
+                                    <a href="vendor-application.html?event=scottsdale-arts-craft-market-2026"
+                                        class="btn">Apply Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="event-highlights">
+                            <h3>Festival Highlights</h3>
+                            <ul>
+                                <li>Juried art competition with $10,000 in awards</li>
+                                <li>"Quick Draw" competition on Saturday afternoon</li>
+                                <li>Silent auction benefiting arts education programs</li>
+
+                                <li>Free guided tours of artist booths</li>
+                                <li>Accessibility services including ASL interpreters</li>
+                                <li>Free parking with shuttle service from downtown</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="event-img-gallery">
+                        <div class="gallery-img" style="background-image: url('../images/festival1.jpg');"></div>
+                        <div class="gallery-img" style="background-image: url('../images/festival2.jpg');"></div>
+                        <div class="gallery-img" style="background-image: url('../images/festival3.jpg');"></div>
+                    </div>
+                </div>
+
+                <!--  2026 Mesa Spring Craft Show (Major Event 2 - Craft Show) -->
+                <div class="major-event">
+                    <div class="event-header">
+                        <span class="event-type-badge">Craft Show</span>
+                        <span class="event-type-badge">Holiday Market</span>
+                        <span class="event-type-badge">Handmade Goods</span>
+
+                        <div class="event-title-block">
+                            <h2> 2026 Mesa Spring Craft Show</h2>
+                            <p>A Celebration of Handmade Artistry</p>
+                        </div>
+
+                        <div class="event-date-location">
+                            <div class="event-date">
+                                <i class="far fa-calendar-alt"></i>
+                                <span>March 07, 2026 (Saturday)</span>
+                            </div>
+                            <div class="event-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Sunland Village Arts & Craft League, 4601 E Dolphin Ave, Mesa, AZ</span>
+                            </div>
+                        </div>
+
+                        <p><strong>Time:</strong>9AM- 3PM | <strong>Admission:</strong> $8
+                            (Children under 12 free)</p>
+                    </div>
+
+                    <div class="event-details-grid">
+                        <div class="event-description">
+                            <p>Kick off your weekend shopping at Arizona's premier craft show, featuring over 200
+                                artisans from across Mesa. Discover unique, handmade gifts while supporting
+                                local makers and small businesses.</p>
+
+                            <p><strong>Featured Craft Categories:</strong></p>
+                            <ul>
+                                <li>Handcrafted jewelry & accessories</li>
+                                <li>Pottery & ceramics</li>
+                                <li>Textile arts (knitting, weaving, quilting)</li>
+                                <li>Woodworking & furniture</li>
+                                <li>Glass art & ornaments</li>
+                                <li>Artisanal food products</li>
+                                <li>Natural body care products</li>
+                                <li>Holiday decorations & wreaths</li>
+                            </ul>
+
+                            <p>Special events include craft demonstrations, DIY workshops, "Meet the Maker" sessions,
+                                and visits with Santa for family photos.</p>
+
+                            <div class="artist-application">
+                                <h3>Vendor Applications Open</h3>
+                                <p>Seeking quality craft vendors for the 2026 Craft Show. All items must be
+                                    handmade by the vendor. Application deadline: Feb 15, 2026.</p>
+                                <div class="event-actions">
+                                    <a href="vendor-application.html?event=mesa-spring-craft-show-2026"
+                                        class="btn">Apply Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="event-highlights">
+                            <h3>Event Features</h3>
+                            <ul>
+
+                                <li>Make & Take craft stations for all ages</li>
+                                <li>Gift wrapping station</li>
+                                <li>Live holiday music performances</li>
+                                <li>Craft beer & wine garden</li>
+                                <li>Food court with local vendors</li>
+                                <li>Raffle for artisan gift baskets</li>
+                                <li>Free craft demonstrations hourly</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!--  2026 Gold Canyon Spring Art Show (Major Event 3 - Craft Show) -->
+                <div class="major-event">
+                    <div class="event-header">
+                        <span class="event-type-badge">Craft Show</span>
+                        <span class="event-type-badge">Outdoor Market</span>
+                        <span class="event-type-badge">Local Makers</span>
+
+                        <div class="event-title-block">
+                            <h2> 2026 Gold Canyon Spring Art Show</h2>
+                            <p>Celebrating Local Craft & Art</p>
+                        </div>
+
+                        <div class="event-date-location">
+                            <div class="event-date">
+                                <i class="far fa-calendar-alt"></i>
+                                <span>April 3-5, 2026 (Friday - Sunday)</span>
+                            </div>
+                            <div class="event-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Gold Canyon Village, 6900 E Hwy 60 Gold Canyon, AZ</span>
+                            </div>
+                        </div>
+
+                        <p><strong>Time:</strong> 10:00 AM - 3:00 PM daily | <strong>Admission:</strong> Free |
+                            <strong>Pet-friendly event!</strong>
+                        </p>
+                    </div>
+
+                    <div class="event-details-grid">
+                        <div class="event-description">
+                            <p>Welcome spring with our annual outdoor market celebrating local makers, designers, and
+                                small-batch producers. Stroll through our beautiful site while shopping from 100+
+                                local vendors in a festive, community atmosphere.</p>
+
+                            <p><strong>Market Highlights:</strong></p>
+                            <ul>
+                                <li>Handmade pottery and ceramics</li>
+                                <li>Local artisan foods and preserves</li>
+                                <li>Handcrafted leather goods</li>
+                                <li>Natural fiber clothing and accessories</li>
+                                <li>Home decor and garden art</li>
+                                <li>Stationery and paper goods</li>
+                                <li>Candles and natural skincare</li>
+                                <li>Upcycled and sustainable products</li>
+                            </ul>
+
+                            <p>This family-friendly event also features live music, food trucks, craft beer from local
+                                breweries, and hands-on craft activities for all ages.</p>
+
+                            <div class="artist-application">
+                                <h3>Vendor Opportunities</h3>
+                                <p>Applications for the 2026 Gold Canyon Spring Art Show are accepted on a rolling basis
+                                    until all
+                                    spaces are filled. Priority given to Arizona-based makers.</p>
+                                <div class="event-actions">
+                                    <a href="vendor-application.html?event=gold-canyon-spring-art-show-2026"
+                                        class="btn">Apply Now</a>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="event-highlights">
+                            <h3>Special Activities</h3>
+                            <ul>
+                                <li>DIY flower crown station</li>
+                                <li>Pottery wheel demonstrations</li>
+                                <li>Live screen printing</li>
+                                <li>"Meet the Maker" talks hourly</li>
+                                <li>Children's craft corner</li>
+                                <li>Plant swap station</li>
+                                <li>Food truck alley</li>
+                                <li>Local acoustic music stage</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2026 Tucson Back To School Craft and Vendor Market (Major Event 4 - Art Show) -->
+                <div class="major-event">
+                    <div class="event-header">
+                        <span class="event-type-badge">Art Show</span>
+                        <span class="event-type-badge">Gallery Exhibition</span>
+                        <span class="event-type-badge">Opening Reception</span>
+
+                        <div class="event-title-block">
+                            <h2>2026 Tucson Back To School Craft and Vendor Market</h2>
+                            <p>Featuring Cutting-Edge Arizona Artists</p>
+                        </div>
+
+                        <div class="event-date-location">
+                            <div class="event-date">
+                                <i class="far fa-calendar-alt"></i>
+                                <span>July 31- August 02</span>
+                            </div>
+                            <div class="event-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Tucson Mall 4500 N Oracle Road Tucson, AZ 85705</span>
+                            </div>
+                        </div>
+
+                        <p><strong>Opening Reception:</strong> Thursday, July 30, 2-5PM | <strong>Mall
+                                Hours:</strong> Daily 10AM-6PM | <strong>Admission:</strong> Free</p>
+                    </div>
+
+                    <div class="event-details-grid">
+                        <div class="event-description">
+                            <p>Experience the forefront of Arizona's contemporary art scene in this curated exhibition
+                                featuring innovative works in painting, sculpture, installation, and new media. This
+                                annual showcase highlights artists pushing boundaries and exploring new forms of
+                                expression.</p>
+
+                            <p><strong>Featured Artists Include:</strong></p>
+                            <ul>
+                                <li>Maria Chen - Mixed media installations exploring cultural identity</li>
+                                <li>David Rodriguez - Light-based sculptures</li>
+                                <li>Sophia Williams - Abstract paintings addressing climate change</li>
+                                <li>Jamal Ahmed - Digital art and projection mapping</li>
+                                <li>Elena Martinez - Textile art incorporating traditional and modern techniques</li>
+                            </ul>
+
+                            <p>The exhibition includes an opening night reception with artist talks, a curated tour
+                                series, and an online viewing room for remote access to the exhibition.</p>
+
+                            <div class="artist-application">
+                                <h3>Call for Artists</h3>
+                                <p>Artists interested in the Contemporary Art Show may submit portfolios for
+                                    consideration. Application deadline: May 31, 2026.</p>
+                                <div class="event-actions">
+                                    <a href="vendor-application.html?event=tucson-back-to-school-market-2026"
+                                        class="btn">Apply Now</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="event-highlights">
+                            <h3>Special Programming</h3>
+                            <ul>
+                                <li>Opening Night Reception (Sept 11, 6-9PM)</li>
+                                <li>Artist Panel Discussion (Sept 13, 2PM)</li>
+                                <li>Curator-Led Tours (Saturdays at 11AM)</li>
+                                <li>Collectors' Preview (Sept 10, by invitation)</li>
+                                <li>Artists-in-Conversation series</li>
+                                <li>Catalog available for purchase</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Upcoming Events List -->
+        <section class="section-light">
+            <div class="container">
+                <div class="section-header">
+                    <h2>More Upcoming Events</h2>
+                    <p>Mark your calendar for these exciting art experiences</p>
+                </div>
+
+                <div class="upcoming-events-list">
+                    <!-- Event 1 -->
+                    <div class="upcoming-event-item">
+                        <div class="upcoming-event-info">
+                            <h3>Artist Talk: Landscape Painting Techniques</h3>
+                            <p class="upcoming-event-date">March 22, 2026 • 2:00 PM</p>
+                            <p>Join acclaimed landscape painter Robert Johnson for a demonstration and discussion of his
+                                techniques.</p>
+
+                            <button class="details-toggle-btn" data-event="1">
+                                <span>View Details</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+
+                            <div class="event-details-content" id="event-details-1">
+                                <div class="event-details-grid-inner">
+                                    <div class="event-details-section">
+                                        <h4>Event Details</h4>
+                                        <ul>
+                                            <li><strong>Location:</strong> Artspark Fairs Lecture Hall</li>
+                                            <li><strong>Duration:</strong> 2 hours</li>
+                                            <li><strong>Seating:</strong> Limited to 50 participants</li>
+                                            <li><strong>Materials:</strong> Demonstration only</li>
+                                            <li><strong>Skill Level:</strong> All levels welcome</li>
+                                        </ul>
+                                    </div>
+                                    <div class="event-details-section">
+                                        <h4>What You'll Learn</h4>
+                                        <ul>
+                                            <li>Color mixing for natural landscapes</li>
+                                            <li>Creating depth and perspective</li>
+                                            <li>Capturing light and shadow</li>
+                                            <li>Composition techniques</li>
+                                            <li>Using different brush strokes</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="event-details-grid-inner" style="margin-top: 15px;">
+                                    <div class="event-details-section">
+                                        <h4>About the Artist</h4>
+                                        <p>Robert Johnson is an Arizona-based landscape painter with over 20 years of
+                                            experience. His work has been featured in galleries across the Southwest and
+                                            is part of several private collections.</p>
+                                    </div>
+                                    <div class="event-details-section">
+                                        <h4>Additional Information</h4>
+                                        <p>Registration is recommended as seating is limited. Light refreshments will be
+                                            served. Participants are welcome to bring sketchbooks for notes.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Event 2 -->
+                    <div class="upcoming-event-item">
+                        <div class="upcoming-event-info">
+                            <h3>Family Art Day</h3>
+                            <p class="upcoming-event-date">April 18, 2026 • 11:00 AM - 3:00 PM</p>
+                            <p>Free art activities for families, including face painting, collaborative mural, and craft
+                                stations.</p>
+
+                            <button class="details-toggle-btn" data-event="2">
+                                <span>View Details</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+
+                            <div class="event-details-content" id="event-details-2">
+                                <div class="event-details-grid-inner">
+                                    <div class="event-details-section">
+                                        <h4>Activity Stations</h4>
+                                        <ul>
+                                            <li>Collaborative Community Mural</li>
+                                            <li>Face Painting & Temporary Tattoos</li>
+                                            <li>Clay Sculpture Station</li>
+                                            <li>Painting on Canvas</li>
+                                            <li>Bead Jewelry Making</li>
+                                            <li>Paper Craft Corner</li>
+                                        </ul>
+                                    </div>
+                                    <div class="event-details-section">
+                                        <h4>Event Information</h4>
+                                        <ul>
+                                            <li><strong>Location:</strong> Artspark Fairs Outdoor Courtyard</li>
+                                            <li><strong>Cost:</strong> Free admission, some activities may have material
+                                                fees</li>
+                                            <li><strong>Ages:</strong> All ages welcome</li>
+                                            <li><strong>Food:</strong> Food trucks available on site</li>
+                                            <li><strong>Parking:</strong> Free parking available</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="event-details-grid-inner" style="margin-top: 15px;">
+                                    <div class="event-details-section">
+                                        <h4>Schedule Highlights</h4>
+                                        <ul>
+                                            <li>11:00 AM - Event begins</li>
+                                            <li>12:00 PM - Live music performance</li>
+                                            <li>1:00 PM - Storytelling session</li>
+                                            <li>2:00 PM - Art demonstration</li>
+                                            <li>3:00 PM - Event concludes</li>
+                                        </ul>
+                                    </div>
+                                    <div class="event-details-section">
+                                        <h4>Special Features</h4>
+                                        <ul>
+                                            <li>Photo booth with art-themed props</li>
+                                            <li>Raffle for art supplies</li>
+                                            <li>Art supply swap station</li>
+                                            <li>Quiet area for sensory-sensitive visitors</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Event 3 -->
+                    <div class="upcoming-event-item">
+                        <div class="upcoming-event-info">
+                            <h3>Wine & Design Night</h3>
+                            <p class="upcoming-event-date">May 8, 2026 • 6:30 PM - 9:00 PM</p>
+                            <p>An evening of painting instruction accompanied by wine tasting. All materials provided.
+                            </p>
+
+                            <button class="details-toggle-btn" data-event="3">
+                                <span>View Details</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+
+                            <div class="event-details-content" id="event-details-3">
+                                <div class="event-details-grid-inner">
+                                    <div class="event-details-section">
+                                        <h4>Event Details</h4>
+                                        <ul>
+                                            <li><strong>Location:</strong> Artspark Fairs Studio A</li>
+                                            <li><strong>Cost:</strong> $45 per person</li>
+                                            <li><strong>Includes:</strong> All art materials, wine tasting, light snacks
+                                            </li>
+                                            <li><strong>Age Limit:</strong> 21+ only</li>
+                                            <li><strong>Capacity:</strong> 25 participants</li>
+                                        </ul>
+                                    </div>
+                                    <div class="event-details-section">
+                                        <h4>What's Included</h4>
+                                        <ul>
+                                            <li>16x20 canvas</li>
+                                            <li>Acrylic paints & brushes</li>
+                                            <li>Aprons & palettes</li>
+                                            <li>Wine tasting (3 varieties)</li>
+                                            <li>Cheese & charcuterie board</li>
+                                            <li>Step-by-step instruction</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="event-details-grid-inner" style="margin-top: 15px;">
+                                    <div class="event-details-section">
+                                        <h4>Painting Theme</h4>
+                                        <p>This month's painting: "Desert Sunset" - Learn to create a beautiful Arizona
+                                            sunset scene with saguaro silhouettes.</p>
+                                    </div>
+                                    <div class="event-details-section">
+                                        <h4>Wine Selection</h4>
+                                        <p>Featuring Arizona wines from local vineyards. Non-alcoholic options available
+                                            upon request. Designated driver discounts available.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Event 4 -->
+                    <div class="upcoming-event-item">
+                        <div class="upcoming-event-info">
+                            <h3>Summer Solstice Art Walk</h3>
+                            <p class="upcoming-event-date">June 20, 2026 • 5:00 PM - 9:00 PM</p>
+                            <p>An evening art crawl through downtown Aurora galleries and studios. Free shuttle service
+                                provided.</p>
+
+                            <button class="details-toggle-btn" data-event="4">
+                                <span>View Details</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+
+                            <div class="event-details-content" id="event-details-4">
+                                <div class="event-details-grid-inner">
+                                    <div class="event-details-section">
+                                        <h4>Participating Venues</h4>
+                                        <ul>
+                                            <li>Artspark Fairs Main Gallery</li>
+                                            <li>Aurora Contemporary Art Center</li>
+                                            <li>Desert Light Photography Studio</li>
+                                            <li>Clay Works Pottery Studio</li>
+                                            <li>Textile Arts Collective</li>
+                                            <li>Glass Fusion Studio</li>
+                                        </ul>
+                                    </div>
+                                    <div class="event-details-section">
+                                        <h4>Event Information</h4>
+                                        <ul>
+                                            <li><strong>Start Location:</strong> Artspark Fairs Campus</li>
+                                            <li><strong>Cost:</strong> Free admission</li>
+                                            <li><strong>Shuttle Service:</strong> Every 15 minutes</li>
+                                            <li><strong>Map:</strong> Available at all venues</li>
+                                            <li><strong>Food & Drink:</strong> Specials at participating restaurants
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="event-details-grid-inner" style="margin-top: 15px;">
+                                    <div class="event-details-section">
+                                        <h4>Special Features</h4>
+                                        <ul>
+                                            <li>Live music at multiple locations</li>
+                                            <li>Artist demonstrations</li>
+                                            <li>Exclusive previews of new works</li>
+                                            <li>Meet-and-greet with artists</li>
+                                            <li>Raffle for art pieces</li>
+                                            <li>Extended gallery hours</li>
+                                        </ul>
+                                    </div>
+                                    <div class="event-details-section">
+                                        <h4>Shuttle Schedule</h4>
+                                        <ul>
+                                            <li>5:00 PM - First shuttle departs</li>
+                                            <li>5:00-9:00 PM - Continuous loop</li>
+                                            <li>9:15 PM - Last return shuttle</li>
+                                            <li>Stops clearly marked at each venue</li>
+                                            <li>Accessible shingles available</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="text-center" style="margin-top: 40px;">
+                    <a href="vendor-application.html" class="btn">Apply as a Vendor</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            loadComponent('header', 'header.html');
+            loadComponent('footer', 'footer.html');
+            setActiveNav();
+
+            // Event details toggle functionality
+            const toggleButtons = document.querySelectorAll('.details-toggle-btn');
+
+            toggleButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    const eventId = this.getAttribute('data-event');
+                    const detailsContent = document.getElementById(`event-details-${eventId}`);
+
+                    // Toggle active class on button
+                    this.classList.toggle('active');
+
+                    // Toggle active class on content
+                    detailsContent.classList.toggle('active');
+
+                    // Update button text
+                    const buttonText = this.querySelector('span');
+                    if (detailsContent.classList.contains('active')) {
+                        buttonText.textContent = 'Hide Details';
+                    } else {
+                        buttonText.textContent = 'View Details';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

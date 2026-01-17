@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artspark Fairs - Aurora Arts Events</title>
+    <meta name="description"
+        content="Artspark Fairs celebrates creativity in Aurora, Arizona through vibrant exhibitions, educational programs, and community art events.">
+    <meta name="keywords" content="Art, Aurora Arizona, Art Gallery, Art Classes, Arts Festival, Artspark">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://artsparkfairs.org/">
+    <meta property="og:title" content="Artspark Fairs - Celebrating Creativity in Aurora">
+    <meta property="og:description"
+        content="Join us for exhibitions, classes, and community events in the heart of Aurora, AZ.">
+    <meta property="og:image" content="https://artsparkfairs.org/images/social-share.jpg">
+
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Artspark Fairs">
+    <meta property="twitter:description" content="Teaching, Inspiring, and Connecting through Art.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Open+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+    <!-- Header Section -->
+    <div id="header"></div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>Artspark Fairs</h1>
+                <p class="tagline">Celebrating Creativity in Arizona</p>
+                <p>Bringing together artists, creators, and art lovers through vibrant exhibitions, educational
+                    programs, and community events in Arizona.</p>
+                <div class="hero-buttons">
+                    <a href="events.html" class="btn">View Upcoming Events</a>
+                    <a href="support.html#membership" class="btn btn-secondary">Become a Member</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- What's Happening Section -->
+        <section class="section-light">
+            <div class="container">
+                <div class="section-header">
+                    <h2>What's Happening at Artspark Fairs</h2>
+                    <p>Stay updated with our latest exhibitions, events, and artist opportunities</p>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>2027 Solo and Group Exhibition Proposals</h3>
+                    <p><strong>Application Deadline:</strong> Monday, July 27, 2026 (4pm)</p>
+                    <p>The Exhibitions Committee is currently reviewing proposals for solo and group exhibitions for the
+                        2027 season. Artists from Arizona and neighboring states are encouraged to apply.</p>
+                    <a href="exhibitions.html#opportunities" class="btn">Learn More & Apply</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Current Exhibitions Preview -->
+        <section>
+            <div class="container">
+                <div class="section-header">
+                    <h2>Current Exhibitions</h2>
+                    <p>Experience the vibrant art scene of Aurora through our rotating exhibitions</p>
+                </div>
+
+                <div class="events-grid">
+                    <div class="event-card">
+                        <div class="event-img" style="background-image: url('images/exhibition1.jpg');"></div>
+                        <div class="event-content">
+                            <span class="event-date">March 15 - April 30, 2026</span>
+                            <h3>Aurora Contemporary Art Showcase</h3>
+                            <p>Featuring cutting-edge works from Arizona's most innovative contemporary artists.</p>
+                            <a href="exhibitions.html#current" class="btn btn-small">View Exhibition</a>
+                        </div>
+                    </div>
+
+                    <div class="event-card">
+                        <div class="event-img" style="background-image: url('images/exhibition2.jpg');"></div>
+                        <div class="event-content">
+                            <span class="event-date">March 1 - May 15, 2026</span>
+                            <h3>Southwest Landscapes in Photography</h3>
+                            <p>A juried exhibition celebrating the natural beauty of the American Southwest.</p>
+                            <a href="exhibitions.html#current" class="btn btn-small">View Exhibition</a>
+                        </div>
+                    </div>
+
+                    <div class="event-card">
+                        <div class="event-img" style="background-image: url('images/exhibition3.jpg');"></div>
+                        <div class="event-content">
+                            <span class="event-date">April 5 - June 10, 2026</span>
+                            <h3>Emerging Artists of Arizona</h3>
+                            <p>Showcasing the next generation of artistic talent from across the state.</p>
+                            <a href="exhibitions.html#current" class="btn btn-small">View Exhibition</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <a href="exhibitions.html" class="btn">View All Exhibitions</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Membership CTA -->
+        <section class="section-dark">
+            <div class="container">
+                <div class="cta-box">
+                    <h2>Become a Member & Enjoy the Benefits</h2>
+                    <p>If you believe in Artspark Fairs' mission of encouraging artists and arts education as a way to
+                        inspire, educate, and enrich our community, please consider joining us as a new member or
+                        renewing your membership today.</p>
+                    <a href="support.html#membership" class="btn btn-secondary">Join Now</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Section -->
+    <div id="footer"></div>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script>
+        // Load header and footer
+        document.addEventListener('DOMContentLoaded', function () {
+            loadComponent('header', 'header.html');
+            loadComponent('footer', 'footer.html');
+            setActiveNav();
+        });
+    </script>
+</body>
+
+</html>

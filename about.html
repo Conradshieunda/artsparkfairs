@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Artspark Fairs</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Open+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <main>
+        <!-- About Hero -->
+        <section class="about-hero">
+            <div class="container">
+                <h1>About Artspark Fairs</h1>
+                <p class="tagline">Teaching, Inspiring, and Connecting Through Art</p>
+            </div>
+        </section>
+
+        <!-- Visit Section -->
+        <section>
+            <div class="container">
+                <div class="section-header">
+                    <h2>Visit Our Campus</h2>
+                </div>
+
+                <div class="about-content">
+                    <div class="about-text">
+                        <p>Artspark Fairs is located on a vibrant 5-acre campus in the heart of Aurora, Arizona, just
+                            minutes from downtown. Our campus encompasses three main buildings that house our galleries,
+                            classroom spaces, pottery studio, children's activity center, and administrative offices.
+                        </p>
+
+                        <p>The historic Aurora Arts Center, built in 1928, is the heart of our campus and has been
+                            lovingly restored to serve as our main exhibition hall. From March through November each
+                            year, our volunteer docents staff this building, providing information to visitors about the
+                            history of the building and the art league's development.</p>
+
+                        <p>Our main galleries can be found in the Contemporary Arts Building, where the Main Gallery,
+                            Emerging Artists Gallery, and Member Sales Gallery offer an exciting selection of rotating
+                            exhibitions. Our galleries and campus are always free and open to the public.</p>
+
+                        <div class="mission-box">
+                            <h3>Our Mission</h3>
+                            <p>Artspark Fairs is dedicated to fostering artistic expression, promoting arts education,
+                                and building community through diverse exhibitions, educational programs, and cultural
+                                events that celebrate the creative spirit of Arizona.</p>
+                        </div>
+                    </div>
+
+                    <div class="about-img">
+                        <div class="image-container">
+                            <img src="images/aboutus.jpg" alt="Art Spark Campus">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section class="section-light">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Our History</h2>
+                    <p>Celebrating over 30 years of arts advocacy in Aurora</p>
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">1995</div>
+                        <div class="timeline-content">
+                            <h3>Foundation</h3>
+                            <p>Artspark Fairs was founded by a group of local artists and arts enthusiasts with the goal
+                                of creating a sustainable arts organization in Aurora.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-year">2002</div>
+                        <div class="timeline-content">
+                            <h3>First Permanent Home</h3>
+                            <p>We established our first permanent gallery space in downtown Aurora, allowing for
+                                year-round exhibitions and programs.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-year">2015</div>
+                        <div class="timeline-content">
+                            <h3>Campus Expansion</h3>
+                            <p>We expanded to our current 5-acre campus, adding classroom facilities and additional
+                                gallery space to serve our growing community.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-year">2023</div>
+                        <div class="timeline-content">
+                            <h3>Record Attendance</h3>
+                            <p>We welcomed over 50,000 visitors to our exhibitions and events, establishing Artspark
+                                Fairs as a cornerstone of Aurora's cultural life.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Leadership Section -->
+        <section>
+            <div class="container">
+                <div class="section-header">
+                    <h2>Our Leadership</h2>
+                    <p>Dedicated professionals guiding our mission</p>
+                </div>
+
+                <div class="leadership-grid">
+                    <div class="leader-card">
+                        <div class="leader-img">
+                            <img src="images/lucymay.jpg" alt="Lucy May">
+                        </div>
+                        <div class="leader-info">
+                            <h3>Lucy May</h3>
+                            <p class="leader-title">Executive Director</p>
+                            <p>With over 15 years of arts administration experience, Lucy leads our organization with
+                                passion and vision.</p>
+                        </div>
+                    </div>
+
+                    <div class="leader-card">
+                        <div class="leader-img">
+                            <img src="images/jamesmiller.jpg" alt="James Miller">
+                        </div>
+                        <div class="leader-info">
+                            <h3>James Miller</h3>
+                            <p class="leader-title">Board Chair</p>
+                            <p>James brings extensive nonprofit leadership experience and a deep commitment to community
+                                arts.</p>
+                        </div>
+                    </div>
+
+                    <div class="leader-card">
+                        <div class="leader-img">
+                            <img src="images/maryjohnson.jpg" alt="Mary Johnson">
+                        </div>
+                        <div class="leader-info">
+                            <h3>Mary Johnson</h3>
+                            <p class="leader-title">Director of Education</p>
+                            <p>Mary develops and oversees our educational programs, ensuring access to arts education
+                                for all ages.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            loadComponent('header', 'header.html');
+            loadComponent('footer', 'footer.html');
+            setActiveNav();
+        });
+    </script>
+</body>
+
+</html>

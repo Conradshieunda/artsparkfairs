@@ -1,0 +1,2171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scholarship Application - Artspark Fairs</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Open+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script
+        src="https://www.paypal.com/sdk/js?client-id=AZn92To1NoZzeu0XA2MZ9h9S9qYCyB-rPjd1axxEB2vy7mdq0uyO2Ql3P9sMdVZl-0v46pWn2vig6urc&currency=USD"></script>
+    <style>
+        /* Scholarship Application Styles */
+        :root {
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --info-color: #3498db;
+        }
+
+        .scholarship-hero {
+            background: linear-gradient(135deg, rgba(154, 43, 110, 0.9) 0%, rgba(26, 26, 46, 0.9) 100%), url('images/scholarship-hero.jpg');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            text-align: center;
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scholarship-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 65%, rgba(242, 162, 12, 0.1) 65%);
+        }
+
+        .scholarship-hero h1 {
+            color: var(--white);
+            font-size: 3.2rem;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .scholarship-hero .tagline {
+            color: var(--secondary-color);
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .scholarship-hero p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        /* Application Progress */
+        .application-progress {
+            background: var(--white);
+            padding: 30px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .progress-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .progress-steps::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background: var(--gray);
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+
+        .progress-bar {
+            position: absolute;
+            top: 50%;
+            left: 10%;
+            height: 3px;
+            background: var(--primary-color);
+            transform: translateY(-50%);
+            transition: width 0.4s ease;
+            z-index: 2;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 3;
+            position: relative;
+            width: 25%;
+        }
+
+        .step-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--white);
+            border: 3px solid var(--gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--text-light);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            margin-bottom: 10px;
+        }
+
+        .step.active .step-circle {
+            border-color: var(--primary-color);
+            background: var(--primary-color);
+            color: var(--white);
+            transform: scale(1.1);
+            box-shadow: 0 0 0 8px rgba(154, 43, 110, 0.1);
+        }
+
+        .step.completed .step-circle {
+            border-color: var(--success-color);
+            background: var(--success-color);
+            color: var(--white);
+        }
+
+        .step.completed .step-circle::after {
+            content: '✓';
+            font-weight: bold;
+        }
+
+        .step-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-light);
+            text-align: center;
+            transition: color 0.3s ease;
+        }
+
+        .step.active .step-label {
+            color: var(--primary-color);
+        }
+
+        .step.completed .step-label {
+            color: var(--success-color);
+        }
+
+        /* Application Container */
+        .application-container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .application-section {
+            background: var(--white);
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            padding: 50px;
+            margin-bottom: 40px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .application-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-header {
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--light-color);
+        }
+
+        .section-header h2 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-header h2 i {
+            color: var(--secondary-color);
+            font-size: 1.8rem;
+        }
+
+        .section-description {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 12px;
+            font-weight: 600;
+            color: var(--dark-color);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .required::after {
+            content: '*';
+            color: #e74c3c;
+            margin-left: 4px;
+        }
+
+        .form-hint {
+            display: block;
+            margin-top: 8px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid var(--gray);
+            border-radius: 10px;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--white);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(154, 43, 110, 0.1);
+        }
+
+        .form-input.error {
+            border-color: #e74c3c;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.9rem;
+            margin-top: 8px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        /* Radio & Checkbox Groups */
+        .radio-group,
+        .checkbox-group {
+            display: grid;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .radio-item,
+        .checkbox-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 15px;
+            border: 2px solid var(--gray);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .radio-item:hover,
+        .checkbox-item:hover {
+            border-color: var(--primary-color);
+            background: rgba(154, 43, 110, 0.02);
+        }
+
+        .radio-item.selected,
+        .checkbox-item.selected {
+            border-color: var(--primary-color);
+            background: rgba(154, 43, 110, 0.05);
+        }
+
+        .radio-item input[type="radio"],
+        .checkbox-item input[type="checkbox"] {
+            margin-top: 3px;
+            accent-color: var(--primary-color);
+        }
+
+        .radio-content,
+        .checkbox-content {
+            flex: 1;
+        }
+
+        .radio-content h4,
+        .checkbox-content h4 {
+            margin-bottom: 5px;
+            color: var(--dark-color);
+            font-size: 1.1rem;
+        }
+
+        .radio-content p,
+        .checkbox-content p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* File Upload */
+        .file-upload-area {
+            border: 3px dashed var(--gray);
+            border-radius: 15px;
+            padding: 50px 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .file-upload-area:hover {
+            border-color: var(--primary-color);
+            background: rgba(154, 43, 110, 0.02);
+        }
+
+        .file-upload-area.dragover {
+            border-color: var(--success-color);
+            background: rgba(39, 174, 96, 0.05);
+        }
+
+        .upload-icon {
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        .upload-text h4 {
+            color: var(--dark-color);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .upload-text p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .file-input {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .file-list {
+            margin-top: 30px;
+        }
+
+        .file-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: var(--light-color);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .file-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .file-icon {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+
+        .file-details h5 {
+            margin-bottom: 5px;
+            color: var(--dark-color);
+        }
+
+        .file-details span {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .file-remove {
+            color: #e74c3c;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            padding: 5px;
+            transition: transform 0.2s ease;
+        }
+
+        .file-remove:hover {
+            transform: scale(1.2);
+        }
+
+        /* Financial Information */
+        .financial-summary {
+            background: var(--light-color);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 20px;
+        }
+
+        .financial-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .financial-item:last-child {
+            border-bottom: none;
+        }
+
+        .financial-total {
+            border-top: 2px solid var(--dark-color);
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            padding-top: 20px;
+            margin-top: 10px;
+        }
+
+        /* Essay Section */
+        .essay-box {
+            background: var(--light-color);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+
+        .essay-box h4 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .word-counter {
+            text-align: right;
+            margin-top: 10px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .word-counter.limit {
+            color: #e74c3c;
+        }
+
+        /* Application Navigation */
+        .application-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid var(--gray);
+        }
+
+        .nav-btn {
+            padding: 15px 35px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .nav-btn-prev {
+            background: var(--light-color);
+            color: var(--dark-color);
+        }
+
+        .nav-btn-prev:hover:not(:disabled) {
+            background: var(--gray);
+        }
+
+        .nav-btn-next {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .nav-btn-next:hover:not(:disabled) {
+            background: #8a2663;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(154, 43, 110, 0.3);
+        }
+
+        .nav-btn-submit {
+            background: var(--success-color);
+            color: var(--white);
+        }
+
+        .nav-btn-submit:hover:not(:disabled) {
+            background: #229954;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+        }
+
+        /* Success Modal */
+        .success-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(26, 26, 46, 0.95);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .success-modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 50px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            animation: modalSlideIn 0.5s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-icon {
+            font-size: 5rem;
+            color: var(--success-color);
+            margin-bottom: 30px;
+            animation: bounce 1s ease infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .modal-content h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 2.2rem;
+        }
+
+        .modal-content p {
+            color: var(--text-light);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        /* Payment Section */
+        .payment-section {
+            background: var(--light-color);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .payment-summary {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 2px solid var(--gray);
+        }
+
+        .payment-notice {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid var(--info-color);
+        }
+
+        /* PayPal Container */
+        #paypal-button-container {
+            margin: 30px 0;
+            min-height: 50px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .application-container {
+                padding: 0 15px;
+            }
+
+            .application-section {
+                padding: 30px;
+            }
+
+            .progress-steps {
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+
+            .step {
+                width: calc(50% - 10px);
+            }
+
+            .progress-steps::before,
+            .progress-bar {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .scholarship-hero {
+                padding: 70px 0;
+            }
+
+            .scholarship-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .scholarship-hero .tagline {
+                font-size: 1.5rem;
+            }
+
+            .application-navigation {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .nav-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .step {
+                width: 100%;
+            }
+
+            .step-circle {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .application-section {
+                padding: 20px;
+            }
+
+            .section-header h2 {
+                font-size: 1.6rem;
+            }
+
+            .radio-item,
+            .checkbox-item {
+                padding: 12px;
+            }
+
+            .file-upload-area {
+                padding: 30px 20px;
+            }
+        }
+
+        /* Info Cards */
+        .info-card {
+            background: linear-gradient(135deg, rgba(154, 43, 110, 0.05) 0%, rgba(242, 162, 12, 0.05) 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .info-card.warning {
+            background: linear-gradient(135deg, rgba(243, 156, 18, 0.05) 0%, rgba(231, 76, 60, 0.05) 100%);
+            border-left-color: var(--warning-color);
+        }
+
+        .info-card.success {
+            background: linear-gradient(135deg, rgba(39, 174, 96, 0.05) 0%, rgba(46, 204, 113, 0.05) 100%);
+            border-left-color: var(--success-color);
+        }
+
+        .info-card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .info-card-icon {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .info-card.warning .info-card-icon {
+            color: var(--warning-color);
+        }
+
+        .info-card.success .info-card-icon {
+            color: var(--success-color);
+        }
+
+        .info-card-header h4 {
+            color: var(--dark-color);
+            margin: 0;
+        }
+
+        /* Scholarship Types */
+        .scholarship-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .scholarship-type-card {
+            background: var(--white);
+            border: 2px solid var(--gray);
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .scholarship-type-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .scholarship-type-card.selected {
+            border-color: var(--primary-color);
+            background: rgba(154, 43, 110, 0.03);
+        }
+
+        .scholarship-type-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .scholarship-type-card h4 {
+            color: var(--dark-color);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .scholarship-type-card p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .scholarship-details {
+            background: var(--light-color);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .scholarship-details p {
+            margin: 5px 0;
+            font-size: 0.9rem;
+        }
+
+        .scholarship-amount {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <main>
+        <!-- Scholarship Hero -->
+        <section class="scholarship-hero">
+            <div class="container">
+                <h1>Scholarship Application</h1>
+                <p class="tagline">Investing in the Future of Art</p>
+                <p>Apply for financial assistance to participate in our art education programs. Our scholarship program
+                    ensures that financial barriers don't prevent anyone from exploring their creative potential.</p>
+                <div style="margin-top: 30px;">
+                    <div
+                        style="display: inline-flex; align-items: center; gap: 15px; background: rgba(255, 255, 255, 0.1); padding: 10px 20px; border-radius: 30px; backdrop-filter: blur(10px);">
+                        <i class="fas fa-clock"></i>
+                        <span><strong>Deadline:</strong> Applications accepted on a rolling basis</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Application Progress -->
+        <section class="application-progress">
+            <div class="progress-container">
+                <div class="progress-steps">
+                    <div class="progress-bar" id="progressBar"></div>
+                    <div class="step active" data-step="1">
+                        <div class="step-circle">1</div>
+                        <span class="step-label">Program Selection</span>
+                    </div>
+                    <div class="step" data-step="2">
+                        <div class="step-circle">2</div>
+                        <span class="step-label">Personal Information</span>
+                    </div>
+                    <div class="step" data-step="3">
+                        <div class="step-circle">3</div>
+                        <span class="step-label">Financial Information</span>
+                    </div>
+                    <div class="step" data-step="4">
+                        <div class="step-circle">4</div>
+                        <span class="step-label">Application Materials</span>
+                    </div>
+                    <div class="step" data-step="5">
+                        <div class="step-circle">5</div>
+                        <span class="step-label">Payment</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Application Container -->
+        <div class="application-container">
+            <!-- Step 1: Program Selection -->
+            <div class="application-section active" id="step1">
+                <div class="section-header">
+                    <h2><i class="fas fa-graduation-cap"></i> Program Selection</h2>
+                    <p class="section-description">Select the program you wish to apply for scholarship assistance. You
+                        may apply for multiple programs.</p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-card-header">
+                        <i class="fas fa-info-circle info-card-icon"></i>
+                        <h4>Important Information</h4>
+                    </div>
+                    <p>Scholarships cover 25-100% of program costs based on financial need and artistic merit. Most
+                        scholarships are awarded for the upcoming term, but some are available for immediate enrollment.
+                    </p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label"><i class="fas fa-calendar-alt"></i> When do you plan to enroll?</label>
+                    <div class="radio-group">
+                        <div class="radio-item" data-value="fall-2026">
+                            <input type="radio" name="enrollmentTerm" id="fall2026">
+                            <div class="radio-content">
+                                <h4>Fall 2026 Semester</h4>
+                                <p>Classes starting September 2026</p>
+                            </div>
+                        </div>
+                        <div class="radio-item" data-value="winter-2026">
+                            <input type="radio" name="enrollmentTerm" id="winter2026">
+                            <div class="radio-content">
+                                <h4>Winter 2026 Session</h4>
+                                <p>Classes starting January 2027</p>
+                            </div>
+                        </div>
+                        <div class="radio-item" data-value="summer-2026">
+                            <input type="radio" name="enrollmentTerm" id="summer2026">
+                            <div class="radio-content">
+                                <h4>Summer 2026 Camps</h4>
+                                <p>Summer programs June-August 2026</p>
+                            </div>
+                        </div>
+                        <div class="radio-item" data-value="immediate">
+                            <input type="radio" name="enrollmentTerm" id="immediate">
+                            <div class="radio-content">
+                                <h4>Immediate Enrollment</h4>
+                                <p>Ready to start within 30 days</p>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="error-message" id="enrollmentError">Please select an enrollment term</span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label"><i class="fas fa-paint-brush"></i> Select Scholarship Type(s)</label>
+                    <p class="form-hint">You may select multiple scholarship types that you qualify for</p>
+
+                    <div class="scholarship-types">
+                        <div class="scholarship-type-card" data-type="youth">
+                            <div class="scholarship-type-icon">
+                                <i class="fas fa-child"></i>
+                            </div>
+                            <h4>Youth Scholarship</h4>
+                            <p>For students ages 6-17 to attend classes, workshops, or summer camps.</p>
+                            <div class="scholarship-details">
+                                <p><strong>Eligibility:</strong> Ages 6-17, Arizona resident</p>
+                                <p><strong>Covers:</strong> 50-100% of tuition & materials</p>
+                                <p class="scholarship-amount">Award: Up to $500</p>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="youthScholarship">
+                                <label for="youthScholarship">Apply for Youth Scholarship</label>
+                            </div>
+                        </div>
+
+                        <div class="scholarship-type-card" data-type="adult">
+                            <div class="scholarship-type-icon">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <h4>Adult Learner Scholarship</h4>
+                            <p>For adult students seeking to develop artistic skills or change careers.</p>
+                            <div class="scholarship-details">
+                                <p><strong>Eligibility:</strong> 18+ years, financial need</p>
+                                <p><strong>Covers:</strong> 25-75% of tuition</p>
+                                <p class="scholarship-amount">Award: Up to $750</p>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="adultScholarship">
+                                <label for="adultScholarship">Apply for Adult Scholarship</label>
+                            </div>
+                        </div>
+
+                        <div class="scholarship-type-card" data-type="advanced">
+                            <div class="scholarship-type-icon">
+                                <i class="fas fa-palette"></i>
+                            </div>
+                            <h4>Advanced Artist Scholarship</h4>
+                            <p>For serious artists seeking to advance their practice through intensive study.</p>
+                            <div class="scholarship-details">
+                                <p><strong>Eligibility:</strong> Portfolio review required</p>
+                                <p><strong>Covers:</strong> 50-100% of advanced courses</p>
+                                <p class="scholarship-amount">Award: Up to $1,000</p>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="advancedScholarship">
+                                <label for="advancedScholarship">Apply for Advanced Scholarship</label>
+                            </div>
+                        </div>
+
+                        <div class="scholarship-type-card" data-type="summer">
+                            <div class="scholarship-type-icon">
+                                <i class="fas fa-sun"></i>
+                            </div>
+                            <h4>Summer Camp Scholarship</h4>
+                            <p>For children and teens to attend our summer art camps.</p>
+                            <div class="scholarship-details">
+                                <p><strong>Eligibility:</strong> Ages 6-17, financial need</p>
+                                <p><strong>Covers:</strong> 50-100% of camp fees</p>
+                                <p class="scholarship-amount">Award: Up to $300 per week</p>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="summerScholarship">
+                                <label for="summerScholarship">Apply for Camp Scholarship</label>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="error-message" id="scholarshipError">Please select at least one scholarship type</span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="programs"><i class="fas fa-list"></i> Specific Programs of
+                        Interest</label>
+                    <p class="form-hint">List the specific classes, workshops, or camps you're interested in (e.g.,
+                        "Watercolor Painting - Beginner", "Summer Art Explorers Camp")</p>
+                    <textarea class="form-input" id="programs" rows="4"
+                        placeholder="Please list specific programs..."></textarea>
+                </div>
+
+                <div class="application-navigation">
+                    <div></div> <!-- Empty div for spacing -->
+                    <button class="nav-btn nav-btn-next" id="nextStep1">
+                        Next: Personal Information <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 2: Personal Information -->
+            <div class="application-section" id="step2">
+                <div class="section-header">
+                    <h2><i class="fas fa-user"></i> Personal Information</h2>
+                    <p class="section-description">Tell us about yourself. All information is kept confidential and used
+                        only for scholarship consideration.</p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-card-header">
+                        <i class="fas fa-lock info-card-icon"></i>
+                        <h4>Your Privacy is Protected</h4>
+                    </div>
+                    <p>All personal and financial information is encrypted and stored securely. Information is only
+                        accessible to the scholarship committee and is never shared with third parties.</p>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-row">
+                        <div>
+                            <label class="form-label required" for="firstName">First Name</label>
+                            <input type="text" class="form-input" id="firstName" placeholder="Enter your first name">
+                            <span class="error-message" id="firstNameError">First name is required</span>
+                        </div>
+                        <div>
+                            <label class="form-label required" for="lastName">Last Name</label>
+                            <input type="text" class="form-input" id="lastName" placeholder="Enter your last name">
+                            <span class="error-message" id="lastNameError">Last name is required</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-row">
+                        <div>
+                            <label class="form-label required" for="email">Email Address</label>
+                            <input type="email" class="form-input" id="email" placeholder="you@example.com">
+                            <span class="error-message" id="emailError">Valid email is required</span>
+                        </div>
+                        <div>
+                            <label class="form-label required" for="phone">Phone Number</label>
+                            <input type="tel" class="form-input" id="phone" placeholder="(555) 123-4567">
+                            <span class="error-message" id="phoneError">Phone number is required</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required" for="address">Street Address</label>
+                    <input type="text" class="form-input" id="address" placeholder="123 Main Street">
+                    <span class="error-message" id="addressError">Address is required</span>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-row">
+                        <div>
+                            <label class="form-label required" for="city">City</label>
+                            <input type="text" class="form-input" id="city" placeholder="Aurora">
+                            <span class="error-message" id="cityError">City is required</span>
+                        </div>
+                        <div>
+                            <label class="form-label required" for="state">State</label>
+                            <select class="form-input" id="state">
+                                <option value="">Select State</option>
+                                <option value="AZ" selected>Arizona</option>
+                                <option value="CA">California</option>
+                                <option value="NV">Nevada</option>
+                                <option value="NM">New Mexico</option>
+                                <option value="UT">Utah</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <span class="error-message" id="stateError">State is required</span>
+                        </div>
+                        <div>
+                            <label class="form-label required" for="zip">ZIP Code</label>
+                            <input type="text" class="form-input" id="zip" placeholder="85001">
+                            <span class="error-message" id="zipError">ZIP code is required</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">Date of Birth</label>
+                    <div class="form-row">
+                        <div>
+                            <select class="form-input" id="birthMonth">
+                                <option value="">Month</option>
+                                <option value="01">January</option>
+                                <option value="02">February</option>
+                                <option value="03">March</option>
+                                <option value="04">April</option>
+                                <option value="05">May</option>
+                                <option value="06">June</option>
+                                <option value="07">July</option>
+                                <option value="08">August</option>
+                                <option value="09">September</option>
+                                <option value="10">October</option>
+                                <option value="11">November</option>
+                                <option value="12">December</option>
+                            </select>
+                        </div>
+                        <div>
+                            <input type="number" class="form-input" id="birthDay" placeholder="Day" min="1" max="31">
+                        </div>
+                        <div>
+                            <input type="number" class="form-input" id="birthYear" placeholder="Year" min="1900"
+                                max="2026">
+                        </div>
+                    </div>
+                    <span class="error-message" id="dobError">Valid date of birth is required</span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label"><i class="fas fa-venus-mars"></i> Gender Identity (Optional)</label>
+                    <div class="radio-group" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+                        <div class="radio-item" data-value="female">
+                            <input type="radio" name="gender" id="female">
+                            <div class="radio-content">
+                                <h4>Female</h4>
+                            </div>
+                        </div>
+                        <div class="radio-item" data-value="male">
+                            <input type="radio" name="gender" id="male">
+                            <div class="radio-content">
+                                <h4>Male</h4>
+                            </div>
+                        </div>
+                        <div class="radio-item" data-value="nonbinary">
+                            <input type="radio" name="gender" id="nonbinary">
+                            <div class="radio-content">
+                                <h4>Non-binary</h4>
+                            </div>
+                        </div>
+                        <div class="radio-item" data-value="prefer-not">
+                            <input type="radio" name="gender" id="preferNot">
+                            <div class="radio-content">
+                                <h4>Prefer not to say</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="ethnicity">Ethnicity (Optional)</label>
+                    <p class="form-hint">This information helps us ensure our scholarship program reaches diverse
+                        communities</p>
+                    <select class="form-input" id="ethnicity">
+                        <option value="">Select ethnicity (optional)</option>
+                        <option value="asian">Asian</option>
+                        <option value="black">Black or African American</option>
+                        <option value="hispanic">Hispanic or Latino</option>
+                        <option value="native">Native American or Alaska Native</option>
+                        <option value="pacific">Native Hawaiian or Pacific Islander</option>
+                        <option value="white">White</option>
+                        <option value="multiracial">Multiracial</option>
+                        <option value="other">Other</option>
+                        <option value="prefer-not">Prefer not to say</option>
+                    </select>
+                </div>
+
+                <div class="application-navigation">
+                    <button class="nav-btn nav-btn-prev" id="prevStep2">
+                        <i class="fas fa-arrow-left"></i> Previous
+                    </button>
+                    <button class="nav-btn nav-btn-next" id="nextStep2">
+                        Next: Financial Information <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 3: Financial Information -->
+            <div class="application-section" id="step3">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-line"></i> Financial Information</h2>
+                    <p class="section-description">Provide information about your financial situation to help us assess
+                        need. All information is confidential.</p>
+                </div>
+
+                <div class="info-card warning">
+                    <div class="info-card-header">
+                        <i class="fas fa-exclamation-circle info-card-icon"></i>
+                        <h4>Documentation Required</h4>
+                    </div>
+                    <p>If your application reaches the final review stage, you may be asked to provide documentation
+                        such as tax returns or proof of income. For now, please provide your best estimates.</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">Employment Status</label>
+                    <div class="radio-group">
+                        <div class="radio-item" data-value="employed">
+                            <input type="radio" name="employment" id="employed">
+                            <div class="radio-content">
+                                <h4>Employed Full-time</h4>
+                                <p>Working 35+ hours per week</p>
+                            </div>
+                        </div>
+                        <div class="radio-item" data-value="part-time">
+                            <input type="radio" name="employment" id="partTime">
+                            <div class="radio-content">
+                                <h4>Employed Part-time</h4>
+                                <p>Working less than 35 hours per week</p>
+                            </div>
+                        </div>
+                        <div class="radio-item" data-value="unemployed">
+                            <input type="radio" name="employment" id="unemployed">
+                            <div class="radio-content">
+                                <h4>Currently Unemployed</h4>
+                                <p>Seeking employment</p>
+                            </div>
+                        </div>
+                        <div class="radio-item" data-value="student">
+                            <input type="radio" name="employment" id="student">
+                            <div class="radio-content">
+                                <h4>Full-time Student</h4>
+                                <p>Not employed, focused on studies</p>
+                            </div>
+                        </div>
+                        <div class="radio-item" data-value="retired">
+                            <input type="radio" name="employment" id="retired">
+                            <div class="radio-content">
+                                <h4>Retired</h4>
+                                <p>Not seeking employment</p>
+                            </div>
+                        </div>
+                        <div class="radio-item" data-value="disabled">
+                            <input type="radio" name="employment" id="disabled">
+                            <div class="radio-content">
+                                <h4>Disabled</h4>
+                                <p>Unable to work due to disability</p>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="error-message" id="employmentError">Employment status is required</span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required" for="householdIncome">Annual Household Income</label>
+                    <p class="form-hint">Total income for all members of your household before taxes</p>
+                    <select class="form-input" id="householdIncome">
+                        <option value="">Select income range</option>
+                        <option value="under-25k">Under $25,000</option>
+                        <option value="25k-40k">$25,000 - $40,000</option>
+                        <option value="40k-60k">$40,000 - $60,000</option>
+                        <option value="60k-80k">$60,000 - $80,000</option>
+                        <option value="80k-100k">$80,000 - $100,000</option>
+                        <option value="over-100k">Over $100,000</option>
+                        <option value="prefer-not">Prefer not to say</option>
+                    </select>
+                    <span class="error-message" id="incomeError">Income information is required</span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required" for="householdSize">Household Size</label>
+                    <p class="form-hint">Number of people living in your household, including yourself</p>
+                    <select class="form-input" id="householdSize">
+                        <option value="">Select number of people</option>
+                        <option value="1">1 person</option>
+                        <option value="2">2 people</option>
+                        <option value="3">3 people</option>
+                        <option value="4">4 people</option>
+                        <option value="5">5 people</option>
+                        <option value="6">6 people</option>
+                        <option value="7">7+ people</option>
+                    </select>
+                    <span class="error-message" id="householdError">Household size is required</span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Are you currently receiving any of the following assistance?</label>
+                    <p class="form-hint">Select all that apply</p>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="assistanceSNAP">
+                            <label for="assistanceSNAP">SNAP (Food Stamps)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="assistanceMedicaid">
+                            <label for="assistanceMedicaid">Medicaid</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="assistanceSSI">
+                            <label for="assistanceSSI">SSI/Disability</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="assistanceHousing">
+                            <label for="assistanceHousing">Section 8/Housing Assistance</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="assistanceUnemployment">
+                            <label for="assistanceUnemployment">Unemployment Benefits</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="assistanceNone">
+                            <label for="assistanceNone">None of the above</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="financial-summary">
+                    <h4 style="color: var(--primary-color); margin-bottom: 20px;">Estimated Financial Need</h4>
+                    <div class="financial-item">
+                        <span>Program Cost</span>
+                        <span id="programCost">$0.00</span>
+                    </div>
+                    <div class="financial-item">
+                        <span>Current Savings Available</span>
+                        <span id="availableSavings">$0.00</span>
+                    </div>
+                    <div class="financial-item">
+                        <span>Other Funding Sources</span>
+                        <span id="otherFunding">$0.00</span>
+                    </div>
+                    <div class="financial-item financial-total">
+                        <span>Scholarship Need</span>
+                        <span id="scholarshipNeed">$0.00</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required" for="financialStatement">Financial Need Statement</label>
+                    <p class="form-hint">Please describe your financial situation and why you need scholarship
+                        assistance (250-500 words)</p>
+                    <textarea class="form-input" id="financialStatement" rows="6"
+                        placeholder="Describe your financial situation..."></textarea>
+                    <div class="word-counter" id="financialWordCounter">0/500 words</div>
+                    <span class="error-message" id="financialError">Financial statement is required (minimum 250
+                        words)</span>
+                </div>
+
+                <div class="application-navigation">
+                    <button class="nav-btn nav-btn-prev" id="prevStep3">
+                        <i class="fas fa-arrow-left"></i> Previous
+                    </button>
+                    <button class="nav-btn nav-btn-next" id="nextStep3">
+                        Next: Application Materials <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 4: Application Materials -->
+            <div class="application-section" id="step4">
+                <div class="section-header">
+                    <h2><i class="fas fa-file-alt"></i> Application Materials</h2>
+                    <p class="section-description">Submit your artistic portfolio and personal statement to complete
+                        your application.</p>
+                </div>
+
+                <div class="info-card success">
+                    <div class="info-card-header">
+                        <i class="fas fa-check-circle info-card-icon"></i>
+                        <h4>Application Checklist</h4>
+                    </div>
+                    <p>Your application is almost complete! Please upload the required materials below. All files should
+                        be in PDF, JPG, or PNG format.</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">Artistic Portfolio</label>
+                    <p class="form-hint">Upload 3-5 images of your artwork. For youth applicants, this can include
+                        school art projects.</p>
+
+                    <div class="file-upload-area" id="portfolioUpload">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <div class="upload-text">
+                            <h4>Upload Portfolio Images</h4>
+                            <p>Drag and drop your files here or click to browse</p>
+                            <p style="font-size: 0.9rem; color: var(--text-light);">Maximum 5 files • 10MB each • JPG,
+                                PNG, or PDF</p>
+                        </div>
+                        <input type="file" class="file-input" id="portfolioInput" accept=".jpg,.jpeg,.png,.pdf"
+                            multiple>
+                    </div>
+
+                    <div class="file-list" id="portfolioList"></div>
+                    <span class="error-message" id="portfolioError">Please upload at least 3 portfolio images</span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required" for="personalStatement">Personal Statement</label>
+                    <p class="form-hint">Tell us about your artistic journey, goals, and how this scholarship will help
+                        you (500-750 words)</p>
+                    <div class="essay-box">
+                        <h4>Personal Statement Prompts</h4>
+                        <p>Consider addressing one or more of these questions in your statement:</p>
+                        <ul style="margin-left: 20px; color: var(--text-light);">
+                            <li>What does art mean to you?</li>
+                            <li>How would this scholarship impact your artistic development?</li>
+                            <li>What are your artistic goals for the next 1-3 years?</li>
+                            <li>How do you hope to contribute to the art community?</li>
+                        </ul>
+                    </div>
+                    <textarea class="form-input" id="personalStatement" rows="8"
+                        placeholder="Write your personal statement here..."></textarea>
+                    <div class="word-counter" id="statementWordCounter">0/750 words</div>
+                    <span class="error-message" id="statementError">Personal statement is required (minimum 500
+                        words)</span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Letter of Recommendation (Optional)</label>
+                    <p class="form-hint">Upload a letter from a teacher, mentor, or community member who can speak to
+                        your artistic potential</p>
+
+                    <div class="file-upload-area" id="recommendationUpload">
+                        <div class="upload-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="upload-text">
+                            <h4>Upload Recommendation Letter</h4>
+                            <p>Drag and drop PDF file or click to browse</p>
+                            <p style="font-size: 0.9rem; color: var(--text-light);">Maximum 5MB • PDF format only</p>
+                        </div>
+                        <input type="file" class="file-input" id="recommendationInput" accept=".pdf">
+                    </div>
+
+                    <div class="file-list" id="recommendationList"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">Application Agreement</label>
+                    <div class="checkbox-item" style="border: none; padding: 0;">
+                        <input type="checkbox" id="agreementAccuracy">
+                        <div class="checkbox-content">
+                            <h4>Accuracy of Information</h4>
+                            <p>I certify that all information provided in this application is true and complete to the
+                                best of my knowledge.</p>
+                        </div>
+                    </div>
+                    <div class="checkbox-item" style="border: none; padding: 0; margin-top: 15px;">
+                        <input type="checkbox" id="agreementTerms">
+                        <div class="checkbox-content">
+                            <h4>Terms and Conditions</h4>
+                            <p>I understand that scholarship awards are contingent upon available funding and may be
+                                revoked if I provide false information.</p>
+                        </div>
+                    </div>
+                    <div class="checkbox-item" style="border: none; padding: 0; margin-top: 15px;">
+                        <input type="checkbox" id="agreementCommunications">
+                        <div class="checkbox-content">
+                            <h4>Communication Consent</h4>
+                            <p>I consent to receive communications regarding my scholarship application via email and
+                                phone.</p>
+                        </div>
+                    </div>
+                    <span class="error-message" id="agreementError">You must agree to all terms to submit your
+                        application</span>
+                </div>
+
+                <div class="application-navigation">
+                    <button class="nav-btn nav-btn-prev" id="prevStep4">
+                        <i class="fas fa-arrow-left"></i> Previous
+                    </button>
+                    <button class="nav-btn nav-btn-next" id="nextStep4">
+                        Next: Payment <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 5: Payment -->
+            <div class="application-section" id="step5">
+                <div class="section-header">
+                    <h2><i class="fas fa-credit-card"></i> Payment</h2>
+                    <p class="section-description">Complete your scholarship application by paying the non-refundable
+                        application fee.</p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-card-header">
+                        <i class="fas fa-info-circle info-card-icon"></i>
+                        <h4>Application Fee Information</h4>
+                    </div>
+                    <p>A $25 non-refundable application fee is required to process your scholarship application. This
+                        fee helps cover administrative costs associated with reviewing applications.</p>
+                </div>
+
+                <!-- Scholarship Application Form -->
+                <form id="scholarshipForm">
+                    <div class="payment-summary">
+                        <h4 style="color: var(--primary-color); margin-bottom: 20px;">Order Summary</h4>
+                        <div class="financial-item">
+                            <span>Scholarship Application Fee:</span>
+                            <span>$25.00</span>
+                        </div>
+                        <div class="financial-item financial-total">
+                            <span>Total Due:</span>
+                            <span id="totalAmountText">$25.00</span>
+                        </div>
+                    </div>
+
+                    <div class="payment-notice">
+                        <h4><i class="fas fa-info-circle"></i> Payment Information</h4>
+                        <p>Your $25 application fee is non-refundable and must be paid to complete your scholarship
+                            application. If awarded a scholarship, this fee will be applied toward your program costs.
+                        </p>
+                        <p><strong>Payment Method:</strong> We accept payments via PayPal. You'll be redirected to
+                            PayPal's secure payment system.</p>
+                    </div>
+
+                    <!-- PayPal Button Container -->
+                    <div id="paypal-button-container"></div>
+
+                    <div class="form-group" style="margin-top: 30px;">
+                        <div class="checkbox-item" style="border: none; padding: 0;">
+                            <input type="checkbox" id="feeAgreement" name="feeAgreement" required>
+                            <div class="checkbox-content">
+                                <h4>Fee Agreement</h4>
+                                <p>I understand that the $25 application fee is non-refundable and agree to pay this
+                                    amount to submit my scholarship application.</p>
+                            </div>
+                        </div>
+                        <span class="error-message" id="feeAgreementError">You must agree to the fee terms</span>
+                    </div>
+                </form>
+
+                <div class="application-navigation">
+                    <button class="nav-btn nav-btn-prev" id="prevStep5">
+                        <i class="fas fa-arrow-left"></i> Previous
+                    </button>
+                    <div>
+                        <!-- Submit button removed - PayPal handles submission -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Modal -->
+        <div class="success-modal" id="successModal">
+            <div class="modal-content">
+                <div class="modal-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2>Application Submitted!</h2>
+                <p>Thank you for applying for an Artspark Fairs scholarship. Your application has been received and is
+                    under review.</p>
+                <p><strong>Application ID:</strong> <span id="applicationId">ASF-2026-</span></p>
+                <p>You will receive a confirmation email within 24 hours. The scholarship committee typically reviews
+                    applications within 2-3 weeks.</p>
+                <div style="margin-top: 30px;">
+                    <button class="btn" id="modalClose" style="width: 100%;">
+                        <i class="fas fa-home"></i> Return to Homepage
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            loadComponent('header', 'header.html');
+            loadComponent('footer', 'footer.html');
+            setActiveNav();
+
+            // Initialize scholarship application
+            initScholarshipApplication();
+        });
+
+        function initScholarshipApplication() {
+            // Application state
+            let currentStep = 1;
+            const totalSteps = 5;
+            let applicationData = {
+                step1: {},
+                step2: {},
+                step3: {},
+                step4: {},
+                step5: {},
+                uploadedFiles: {
+                    portfolio: [],
+                    recommendation: null
+                }
+            };
+
+            // Initialize progress bar
+            updateProgressBar();
+
+            // Step navigation
+            document.getElementById('nextStep1')?.addEventListener('click', () => validateStep(1));
+            document.getElementById('nextStep2')?.addEventListener('click', () => validateStep(2));
+            document.getElementById('nextStep3')?.addEventListener('click', () => validateStep(3));
+            document.getElementById('nextStep4')?.addEventListener('click', () => validateStep(4));
+            document.getElementById('prevStep2')?.addEventListener('click', () => goToStep(1));
+            document.getElementById('prevStep3')?.addEventListener('click', () => goToStep(2));
+            document.getElementById('prevStep4')?.addEventListener('click', () => goToStep(3));
+            document.getElementById('prevStep5')?.addEventListener('click', () => goToStep(4));
+            document.getElementById('modalClose')?.addEventListener('click', () => window.location.href = 'index.html');
+
+            // Initialize interactive elements
+            initRadioButtons();
+            initCheckboxes();
+            initFileUploads();
+            initWordCounters();
+            initFinancialCalculator();
+
+            // Initialize PayPal when step 5 is reached
+            let paypalInitialized = false;
+
+            function updateProgressBar() {
+                const progressBar = document.getElementById('progressBar');
+                const progressPercentage = ((currentStep - 1) / (totalSteps - 1)) * 100;
+                progressBar.style.width = `${progressPercentage}%`;
+
+                // Update step indicators
+                document.querySelectorAll('.step').forEach(step => {
+                    const stepNum = parseInt(step.getAttribute('data-step'));
+                    step.classList.remove('active', 'completed');
+
+                    if (stepNum === currentStep) {
+                        step.classList.add('active');
+                    } else if (stepNum < currentStep) {
+                        step.classList.add('completed');
+                    }
+                });
+            }
+
+            function goToStep(step) {
+                // Hide current step
+                document.getElementById(`step${currentStep}`).classList.remove('active');
+
+                // Show new step
+                currentStep = step;
+                document.getElementById(`step${currentStep}`).classList.add('active');
+
+                // Update progress bar
+                updateProgressBar();
+
+                // Initialize PayPal if on step 5
+                if (currentStep === 5 && !paypalInitialized) {
+                    initializePayPal();
+                    paypalInitialized = true;
+                }
+
+                // Scroll to top of section
+                document.getElementById(`step${currentStep}`).scrollIntoView({ behavior: 'smooth' });
+            }
+
+            function validateStep(step) {
+                let isValid = true;
+
+                switch (step) {
+                    case 1:
+                        // Validate program selection
+                        const selectedTerm = document.querySelector('input[name="enrollmentTerm"]:checked');
+                        const selectedScholarships = document.querySelectorAll('.scholarship-type-card input[type="checkbox"]:checked');
+
+                        if (!selectedTerm) {
+                            document.getElementById('enrollmentError').classList.add('show');
+                            isValid = false;
+                        } else {
+                            document.getElementById('enrollmentError').classList.remove('show');
+                            applicationData.step1.enrollmentTerm = selectedTerm.value;
+                        }
+
+                        if (selectedScholarships.length === 0) {
+                            document.getElementById('scholarshipError').classList.add('show');
+                            isValid = false;
+                        } else {
+                            document.getElementById('scholarshipError').classList.remove('show');
+                            applicationData.step1.scholarshipTypes = Array.from(selectedScholarships).map(cb => cb.id);
+                        }
+
+                        applicationData.step1.programs = document.getElementById('programs').value;
+                        break;
+
+                    case 2:
+                        // Validate personal information
+                        const requiredFields = ['firstName', 'lastName', 'email', 'phone', 'address', 'city', 'state', 'zip'];
+
+                        requiredFields.forEach(field => {
+                            const input = document.getElementById(field);
+                            const error = document.getElementById(`${field}Error`);
+
+                            if (!input.value.trim()) {
+                                input.classList.add('error');
+                                error.classList.add('show');
+                                isValid = false;
+                            } else {
+                                input.classList.remove('error');
+                                error.classList.remove('show');
+                                applicationData.step2[field] = input.value;
+                            }
+                        });
+
+                        // Validate date of birth
+                        const month = document.getElementById('birthMonth').value;
+                        const day = document.getElementById('birthDay').value;
+                        const year = document.getElementById('birthYear').value;
+
+                        if (!month || !day || !year) {
+                            document.getElementById('dobError').classList.add('show');
+                            isValid = false;
+                        } else {
+                            document.getElementById('dobError').classList.remove('show');
+                            applicationData.step2.dob = `${month}/${day}/${year}`;
+                        }
+
+                        // Save optional fields
+                        const gender = document.querySelector('input[name="gender"]:checked');
+                        if (gender) applicationData.step2.gender = gender.value;
+
+                        const ethnicity = document.getElementById('ethnicity').value;
+                        if (ethnicity) applicationData.step2.ethnicity = ethnicity;
+                        break;
+
+                    case 3:
+                        // Validate financial information
+                        const employment = document.querySelector('input[name="employment"]:checked');
+                        const income = document.getElementById('householdIncome').value;
+                        const householdSize = document.getElementById('householdSize').value;
+
+                        if (!employment) {
+                            document.getElementById('employmentError').classList.add('show');
+                            isValid = false;
+                        } else {
+                            document.getElementById('employmentError').classList.remove('show');
+                            applicationData.step3.employment = employment.value;
+                        }
+
+                        if (!income || income === 'prefer-not') {
+                            document.getElementById('incomeError').classList.add('show');
+                            isValid = false;
+                        } else {
+                            document.getElementById('incomeError').classList.remove('show');
+                            applicationData.step3.householdIncome = income;
+                        }
+
+                        if (!householdSize) {
+                            document.getElementById('householdError').classList.add('show');
+                            isValid = false;
+                        } else {
+                            document.getElementById('householdError').classList.remove('show');
+                            applicationData.step3.householdSize = householdSize;
+                        }
+
+                        // Validate financial statement
+                        const financialStatement = document.getElementById('financialStatement').value;
+                        const wordCount = financialStatement.trim().split(/\s+/).filter(word => word.length > 0).length;
+
+                        if (wordCount < 250) {
+                            document.getElementById('financialError').classList.add('show');
+                            isValid = false;
+                        } else {
+                            document.getElementById('financialError').classList.remove('show');
+                            applicationData.step3.financialStatement = financialStatement;
+                            applicationData.step3.financialWordCount = wordCount;
+                        }
+
+                        // Save assistance information
+                        const assistance = [];
+                        document.querySelectorAll('#step3 input[type="checkbox"]:checked').forEach(cb => {
+                            assistance.push(cb.id);
+                        });
+                        applicationData.step3.assistance = assistance;
+                        break;
+
+                    case 4:
+                        // Validate step 4
+                        // Validate portfolio
+                        if (applicationData.uploadedFiles.portfolio.length < 3) {
+                            document.getElementById('portfolioError').classList.add('show');
+                            isValid = false;
+                        } else {
+                            document.getElementById('portfolioError').classList.remove('show');
+                        }
+
+                        // Validate personal statement
+                        const personalStatement = document.getElementById('personalStatement').value;
+                        const statementWordCount = personalStatement.trim().split(/\s+/).filter(word => word.length > 0).length;
+
+                        if (statementWordCount < 500) {
+                            document.getElementById('statementError').classList.add('show');
+                            isValid = false;
+                        } else {
+                            document.getElementById('statementError').classList.remove('show');
+                            applicationData.step4.personalStatement = personalStatement;
+                            applicationData.step4.personalStatementWordCount = statementWordCount;
+                        }
+
+                        // Validate agreements
+                        const agreement1 = document.getElementById('agreementAccuracy').checked;
+                        const agreement2 = document.getElementById('agreementTerms').checked;
+                        const agreement3 = document.getElementById('agreementCommunications').checked;
+
+                        if (!agreement1 || !agreement2 || !agreement3) {
+                            document.getElementById('agreementError').classList.add('show');
+                            isValid = false;
+                        } else {
+                            document.getElementById('agreementError').classList.remove('show');
+                            applicationData.step4.agreements = {
+                                accuracy: agreement1,
+                                terms: agreement2,
+                                communications: agreement3
+                            };
+                        }
+
+                        // Save recommendation letter info
+                        if (applicationData.uploadedFiles.recommendation) {
+                            applicationData.step4.recommendation = applicationData.uploadedFiles.recommendation.name;
+                        }
+                        break;
+                }
+
+                if (isValid) {
+                    goToStep(step + 1);
+                } else {
+                    // Scroll to first error
+                    const firstError = document.querySelector('.error-message.show');
+                    if (firstError) {
+                        firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                }
+            }
+
+            function initializePayPal() {
+                const totalAmount = document.getElementById('totalAmountText').textContent.replace('$', '');
+
+                paypal.Buttons({
+                    createOrder: function (data, actions) {
+                        return actions.order.create({
+                            purchase_units: [{
+                                amount: {
+                                    value: totalAmount
+                                }
+                            }]
+                        });
+                    },
+                    onApprove: function (data, actions) {
+                        return actions.order.capture().then(function (details) {
+                            // Submit the form after successful payment
+                            submitApplicationForm();
+                        });
+                    },
+                    onError: function (err) {
+                        console.error('PayPal error:', err);
+                        alert('An error occurred with PayPal payment. Please try again.');
+                    }
+                }).render('#paypal-button-container');
+            }
+
+            function submitApplicationForm() {
+                // Validate fee agreement
+                const feeAgreement = document.getElementById('feeAgreement').checked;
+                if (!feeAgreement) {
+                    document.getElementById('feeAgreementError').classList.add('show');
+                    document.getElementById('feeAgreementError').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                } else {
+                    document.getElementById('feeAgreementError').classList.remove('show');
+                }
+
+                applicationData.step5.feeAgreement = feeAgreement;
+
+                // Generate application ID
+                const applicationId = `ASF-${new Date().getFullYear()}-${Math.random().toString(36).substr(2, 6).toUpperCase()}`;
+                document.getElementById('applicationId').textContent = applicationId;
+                applicationData.applicationId = applicationId;
+                applicationData.submittedAt = new Date().toISOString();
+
+                // Save to localStorage (in real app, this would go to a server)
+                localStorage.setItem(`scholarship_${applicationId}`, JSON.stringify(applicationData));
+
+                // Show success modal
+                document.getElementById('successModal').classList.add('active');
+            }
+
+            function initRadioButtons() {
+                document.querySelectorAll('.radio-item').forEach(item => {
+                    const radioInput = item.querySelector('input[type="radio"]');
+
+                    item.addEventListener('click', () => {
+                        // Unselect other items in the same group
+                        const groupName = radioInput.getAttribute('name');
+                        document.querySelectorAll(`input[name="${groupName}"]`).forEach(input => {
+                            input.parentElement.classList.remove('selected');
+                            input.checked = false;
+                        });
+
+                        // Select this item
+                        item.classList.add('selected');
+                        radioInput.checked = true;
+
+                        // Trigger change event
+                        radioInput.dispatchEvent(new Event('change'));
+                    });
+                });
+            }
+
+            function initCheckboxes() {
+                document.querySelectorAll('.checkbox-item').forEach(item => {
+                    const checkbox = item.querySelector('input[type="checkbox"]');
+
+                    item.addEventListener('click', (e) => {
+                        if (e.target.type !== 'checkbox') {
+                            checkbox.checked = !checkbox.checked;
+                            checkbox.dispatchEvent(new Event('change'));
+                        }
+                    });
+
+                    checkbox.addEventListener('change', () => {
+                        if (checkbox.checked) {
+                            item.classList.add('selected');
+                        } else {
+                            item.classList.remove('selected');
+                        }
+                    });
+                });
+            }
+
+            function initFileUploads() {
+                // Portfolio upload
+                const portfolioUpload = document.getElementById('portfolioUpload');
+                const portfolioInput = document.getElementById('portfolioInput');
+                const portfolioList = document.getElementById('portfolioList');
+
+                portfolioUpload.addEventListener('click', () => portfolioInput.click());
+                portfolioUpload.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    portfolioUpload.classList.add('dragover');
+                });
+                portfolioUpload.addEventListener('dragleave', () => {
+                    portfolioUpload.classList.remove('dragover');
+                });
+                portfolioUpload.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    portfolioUpload.classList.remove('dragover');
+                    handleFiles(e.dataTransfer.files, 'portfolio');
+                });
+
+                portfolioInput.addEventListener('change', (e) => {
+                    handleFiles(e.target.files, 'portfolio');
+                    portfolioInput.value = '';
+                });
+
+                // Recommendation upload
+                const recommendationUpload = document.getElementById('recommendationUpload');
+                const recommendationInput = document.getElementById('recommendationInput');
+                const recommendationList = document.getElementById('recommendationList');
+
+                recommendationUpload.addEventListener('click', () => recommendationInput.click());
+                recommendationUpload.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    recommendationUpload.classList.add('dragover');
+                });
+                recommendationUpload.addEventListener('dragleave', () => {
+                    recommendationUpload.classList.remove('dragover');
+                });
+                recommendationUpload.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    recommendationUpload.classList.remove('dragover');
+                    handleFiles(e.dataTransfer.files, 'recommendation');
+                });
+
+                recommendationInput.addEventListener('change', (e) => {
+                    handleFiles(e.target.files, 'recommendation');
+                    recommendationInput.value = '';
+                });
+
+                function handleFiles(files, type) {
+                    for (let file of files) {
+                        if (type === 'portfolio') {
+                            if (applicationData.uploadedFiles.portfolio.length >= 5) {
+                                alert('Maximum 5 portfolio files allowed');
+                                break;
+                            }
+                            if (file.size > 10 * 1024 * 1024) {
+                                alert(`File ${file.name} exceeds 10MB limit`);
+                                continue;
+                            }
+                            if (!['image/jpeg', 'image/png', 'application/pdf'].includes(file.type)) {
+                                alert(`File ${file.name} must be JPG, PNG, or PDF`);
+                                continue;
+                            }
+
+                            applicationData.uploadedFiles.portfolio.push(file);
+                            addFileToList(file, portfolioList, type);
+                        } else if (type === 'recommendation') {
+                            if (applicationData.uploadedFiles.recommendation) {
+                                alert('Only one recommendation letter allowed');
+                                return;
+                            }
+                            if (file.size > 5 * 1024 * 1024) {
+                                alert(`File ${file.name} exceeds 5MB limit`);
+                                return;
+                            }
+                            if (file.type !== 'application/pdf') {
+                                alert(`File ${file.name} must be PDF`);
+                                return;
+                            }
+
+                            applicationData.uploadedFiles.recommendation = file;
+                            addFileToList(file, recommendationList, type);
+                        }
+                    }
+                }
+
+                function addFileToList(file, listElement, type) {
+                    const fileItem = document.createElement('div');
+                    fileItem.className = 'file-item';
+
+                    const fileSize = (file.size / 1024).toFixed(1);
+                    const fileType = type === 'portfolio' ? 'Portfolio' : 'Recommendation';
+
+                    fileItem.innerHTML = `
+                        <div class="file-info">
+                            <div class="file-icon">
+                                <i class="fas fa-${type === 'portfolio' ? 'image' : 'file-pdf'}"></i>
+                            </div>
+                            <div class="file-details">
+                                <h5>${file.name}</h5>
+                                <span>${fileSize} KB • ${fileType}</span>
+                            </div>
+                        </div>
+                        <button class="file-remove" data-filename="${file.name}">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    `;
+
+                    listElement.appendChild(fileItem);
+
+                    // Add remove functionality
+                    fileItem.querySelector('.file-remove').addEventListener('click', function () {
+                        const fileName = this.getAttribute('data-filename');
+                        if (type === 'portfolio') {
+                            applicationData.uploadedFiles.portfolio = applicationData.uploadedFiles.portfolio.filter(f => f.name !== fileName);
+                        } else {
+                            applicationData.uploadedFiles.recommendation = null;
+                        }
+                        fileItem.remove();
+                    });
+                }
+            }
+
+            function initWordCounters() {
+                const financialTextarea = document.getElementById('financialStatement');
+                const financialCounter = document.getElementById('financialWordCounter');
+                const statementTextarea = document.getElementById('personalStatement');
+                const statementCounter = document.getElementById('statementWordCounter');
+
+                function updateWordCounter(textarea, counter) {
+                    const words = textarea.value.trim().split(/\s+/).filter(word => word.length > 0);
+                    const wordCount = words.length;
+                    counter.textContent = `${wordCount}/${counter === financialCounter ? '500' : '750'} words`;
+
+                    if (counter === financialCounter) {
+                        counter.classList.toggle('limit', wordCount > 500);
+                    } else {
+                        counter.classList.toggle('limit', wordCount > 750);
+                    }
+                }
+
+                financialTextarea.addEventListener('input', () => updateWordCounter(financialTextarea, financialCounter));
+                statementTextarea.addEventListener('input', () => updateWordCounter(statementTextarea, statementCounter));
+
+                // Initial update
+                updateWordCounter(financialTextarea, financialCounter);
+                updateWordCounter(statementTextarea, statementCounter);
+            }
+
+            function initFinancialCalculator() {
+                // Update financial summary based on selections
+                function updateFinancialSummary() {
+                    // This is a simplified calculation - in a real app, this would be more sophisticated
+                    const programCost = 500; // Default estimate
+                    const savings = 100; // Default estimate
+                    const otherFunding = 0; // Default estimate
+
+                    const scholarshipNeed = Math.max(0, programCost - savings - otherFunding);
+
+                    document.getElementById('programCost').textContent = `$${programCost.toFixed(2)}`;
+                    document.getElementById('availableSavings').textContent = `$${savings.toFixed(2)}`;
+                    document.getElementById('otherFunding').textContent = `$${otherFunding.toFixed(2)}`;
+                    document.getElementById('scholarshipNeed').textContent = `$${scholarshipNeed.toFixed(2)}`;
+
+                    applicationData.step3.financialSummary = {
+                        programCost,
+                        savings,
+                        otherFunding,
+                        scholarshipNeed
+                    };
+                }
+
+                // Update when relevant fields change
+                document.querySelectorAll('#step1 input, #step3 input, #step3 select').forEach(element => {
+                    element.addEventListener('change', updateFinancialSummary);
+                });
+
+                // Initial calculation
+                updateFinancialSummary();
+            }
+        }
+    </script>
+</body>
+
+</html>

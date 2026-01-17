@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exhibitions - Artspark Fairs</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Open+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        /* Exhibition-specific Styles */
+        .about-hero {
+            background: linear-gradient(rgba(26, 26, 46, 0.85), rgba(154, 43, 110, 0.8)), url('../images/exhibitions-hero.jpg');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .about-hero h1 {
+            color: var(--white);
+        }
+
+        .exhibition-detail {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: var(--box-shadow);
+        }
+
+        .exhibition-header h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.8rem;
+        }
+
+        .exhibition-date {
+            color: var(--secondary-color);
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .exhibition-reception {
+            color: var(--text-light);
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .exhibition-content {
+            margin: 30px 0;
+        }
+
+        .leader-img img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: var(--border-radius);
+        }
+
+        .exhibition-info h4 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .exhibition-info p {
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .event-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .event-img {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .event-content {
+            padding: 25px;
+        }
+
+        .event-date {
+            color: var(--secondary-color);
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .event-content h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .highlight-box {
+            background-color: var(--light-color);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+        }
+
+        .highlight-box h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .highlight-box h4 {
+            color: var(--secondary-color);
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .highlight-box ul {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        .highlight-box li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        /* Exhibition Details Animation */
+        .exhibition-details-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, margin-top 0.3s ease;
+            margin-top: 0;
+        }
+
+        .exhibition-details-content.active {
+            max-height: 800px;
+            margin-top: 25px;
+        }
+
+        .exhibition-details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            background-color: var(--light-color);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            margin-top: 20px;
+        }
+
+        .exhibition-details-section h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .exhibition-details-section ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .exhibition-details-section li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .exhibition-details-section li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        .details-toggle-btn {
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 0;
+            margin-top: 15px;
+        }
+
+        .details-toggle-btn i {
+            transition: transform 0.3s ease;
+        }
+
+        .details-toggle-btn.active i {
+            transform: rotate(180deg);
+        }
+
+        @media (max-width: 768px) {
+            .exhibition-details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .leader-img img {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <main>
+        <!-- Exhibitions Hero -->
+        <section class="about-hero">
+            <div class="container">
+                <h1>Exhibitions</h1>
+                <p class="tagline">Showcasing Arizona's Finest Artistic Talent</p>
+            </div>
+        </section>
+
+        <!-- Current Exhibitions -->
+        <section id="current">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Current Exhibitions</h2>
+                    <p>Visit our galleries to experience these remarkable shows</p>
+                </div>
+
+                <!-- Main Exhibition -->
+                <div class="exhibition-detail">
+                    <div class="exhibition-header">
+                        <h3>11th Annual Arizona Juried Photography Exhibition</h3>
+                        <p class="exhibition-date">January 9, 2026 - February 8, 2026</p>
+                        <p class="exhibition-reception">Opening Reception: Friday, January 9, 2026 (5-7pm)</p>
+
+                        <button class="details-toggle-btn" data-exhibition="main">
+                            <span>View Exhibition Details</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                    </div>
+
+                    <div class="exhibition-details-content" id="exhibition-details-main">
+                        <div class="exhibition-content">
+                            <div class="leader-img">
+                                <img src="images/exhibition11.jpg"
+                                    alt="11th Annual Arizona Juried Photography Exhibition">
+                            </div>
+                        </div>
+
+                        <div class="exhibition-details-grid">
+                            <div class="exhibition-details-section">
+                                <h4>About the Exhibition</h4>
+                                <p>Artspark Fairs invites both members and non-members living in Arizona and neighboring
+                                    states to submit images for the 11th Annual Juried Photography Exhibition. All
+                                    subjects and styles are eligible from traditional to contemporary and created within
+                                    the past two years.</p>
+
+                                <p>This year's exhibition features groundbreaking work from 45 photographers selected
+                                    from over 300 submissions. The exhibition explores themes of identity, landscape,
+                                    and social commentary through the lens of contemporary photography.</p>
+                            </div>
+
+                            <div class="exhibition-details-section">
+                                <h4>Exhibition Details</h4>
+                                <ul>
+                                    <li><strong>Juror:</strong> Maria Sanchez, award-winning photographer</li>
+                                    <li><strong>Gallery Talk:</strong> Saturday, January 10, 2026 (10am)</li>
+                                    <li><strong>Location:</strong> Artspark Fairs Main Gallery</li>
+                                    <li><strong>Gallery Hours:</strong> Tuesday-Sunday, 10am-6pm</li>
+                                    <li><strong>Admission:</strong> Free to the public</li>
+                                    <li><strong>Artists' Panel:</strong> January 24, 2026 (2pm)</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="exhibition-details-grid" style="margin-top: 20px;">
+                            <div class="exhibition-details-section">
+                                <h4>Featured Artists</h4>
+                                <ul>
+                                    <li>James Wilson - Digital landscape photography</li>
+                                    <li>Sarah Chen - Portrait series exploring cultural identity</li>
+                                    <li>Michael Rodriguez - Urban documentary photography</li>
+                                    <li>Lisa Thompson - Experimental photographic processes</li>
+                                    <li>David Kim - Architectural photography series</li>
+                                    <li>Emma Garcia - Nature and wildlife photography</li>
+                                </ul>
+                            </div>
+
+                            <div class="exhibition-details-section">
+                                <h4>Award Categories</h4>
+                                <ul>
+                                    <li>Best in Show - $2,000 prize</li>
+                                    <li>Juror's Choice Award - $1,000 prize</li>
+                                    <li>Emerging Artist Award - $500 prize</li>
+                                    <li>People's Choice Award - $500 prize</li>
+                                    <li>3 Honorable Mentions</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Exhibitions Grid -->
+                <div class="events-grid">
+                    <!-- Exhibition 1 -->
+                    <div class="event-card">
+                        <div class="event-img" style="background-image: url('images/exhibition4.jpg');"></div>
+                        <div class="event-content">
+                            <span class="event-date">February 15 - March 30, 2026</span>
+                            <h3>Contemporary Southwest Ceramics</h3>
+                            <p>Exploring the boundaries of clay with innovative works from regional ceramic artists.</p>
+
+                            <button class="details-toggle-btn" data-exhibition="1">
+                                <span>View Details</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+
+                            <div class="exhibition-details-content" id="exhibition-details-1">
+                                <div class="exhibition-details-grid">
+                                    <div class="exhibition-details-section">
+                                        <h4>Exhibition Overview</h4>
+                                        <p>This exhibition showcases the innovative work of 25 ceramic artists from
+                                            across the Southwest, pushing the boundaries of traditional pottery into the
+                                            realm of contemporary art. The works range from functional vessels to
+                                            large-scale sculptural installations.</p>
+                                    </div>
+
+                                    <div class="exhibition-details-section">
+                                        <h4>Exhibition Details</h4>
+                                        <ul>
+                                            <li><strong>Opening Reception:</strong> February 14, 2026 (6-8pm)</li>
+                                            <li><strong>Curator's Talk:</strong> February 21, 2026 (2pm)</li>
+                                            <li><strong>Location:</strong> Ceramics Gallery</li>
+                                            <li><strong>Demonstrations:</strong> Weekly throwing demonstrations</li>
+                                            <li><strong>Workshop:</strong> Ceramic Surface Techniques (March 7)</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="exhibition-details-grid" style="margin-top: 20px;">
+                                    <div class="exhibition-details-section">
+                                        <h4>Featured Techniques</h4>
+                                        <ul>
+                                            <li>Raku firing demonstrations</li>
+                                            <li>Soda firing experimentation</li>
+                                            <li>Alternative surface treatments</li>
+                                            <li>Mixed media integration</li>
+                                            <li>Large-scale installation works</li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="exhibition-details-section">
+                                        <h4>Participating Artists</h4>
+                                        <ul>
+                                            <li>Robert Martinez - Large-scale vessel forms</li>
+                                            <li>Jennifer Lee - Porcelain sculpture</li>
+                                            <li>Carlos Rodriguez - Architectural ceramics</li>
+                                            <li>Amanda White - Narrative figurative work</li>
+                                            <li>Thomas Brown - Experimental glazing techniques</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Exhibition 2 -->
+                    <div class="event-card">
+                        <div class="event-img" style="background-image: url('images/exhibition5.jpg');"></div>
+                        <div class="event-content">
+                            <span class="event-date">March 10 - April 25, 2026</span>
+                            <h3>Fiber Arts: Traditions & Innovations</h3>
+                            <p>From traditional weaving to contemporary textile installations.</p>
+
+                            <button class="details-toggle-btn" data-exhibition="2">
+                                <span>View Details</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+
+                            <div class="exhibition-details-content" id="exhibition-details-2">
+                                <div class="exhibition-details-grid">
+                                    <div class="exhibition-details-section">
+                                        <h4>Exhibition Concept</h4>
+                                        <p>This exhibition bridges the gap between traditional fiber techniques and
+                                            contemporary art practices, featuring works that explore materiality,
+                                            process, and narrative through textile-based media. The show includes
+                                            everything from traditional Navajo weaving to cutting-edge digital textile
+                                            art.</p>
+                                    </div>
+
+                                    <div class="exhibition-details-section">
+                                        <h4>Exhibition Details</h4>
+                                        <ul>
+                                            <li><strong>Opening Reception:</strong> March 9, 2026 (5-7pm)</li>
+                                            <li><strong>Weaving Demo:</strong> March 15, 2026 (1-3pm)</li>
+                                            <li><strong>Location:</strong> Textile Arts Gallery</li>
+                                            <li><strong>Artist Talk:</strong> March 28, 2026 (11am)</li>
+                                            <li><strong>Workshop:</strong> Natural Dyeing (April 4)</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="exhibition-details-grid" style="margin-top: 20px;">
+                                    <div class="exhibition-details-section">
+                                        <h4>Featured Media</h4>
+                                        <ul>
+                                            <li>Traditional weaving and tapestry</li>
+                                            <li>Contemporary embroidery and stitching</li>
+                                            <li>Felt-making and fiber sculpture</li>
+                                            <li>Quilting as contemporary art</li>
+                                            <li>Digital textile printing</li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="exhibition-details-section">
+                                        <h4>Special Programming</h4>
+                                        <ul>
+                                            <li>Daily weaving demonstrations</li>
+                                            <li>Fiber art techniques workshop series</li>
+                                            <li>Natural dye garden tour</li>
+                                            <li>Textile conservation talk</li>
+                                            <li>Interactive community weaving project</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Exhibition 3 -->
+                    <div class="event-card">
+                        <div class="event-img" style="background-image: url('images/exhibition6.jpg');"></div>
+                        <div class="event-content">
+                            <span class="event-date">April 5 - May 20, 2026</span>
+                            <h3>Abstract Expressions</h3>
+                            <p>A vibrant exploration of color, form, and emotion in abstract painting.</p>
+
+                            <button class="details-toggle-btn" data-exhibition="3">
+                                <span>View Details</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+
+                            <div class="exhibition-details-content" id="exhibition-details-3">
+                                <div class="exhibition-details-grid">
+                                    <div class="exhibition-details-section">
+                                        <h4>Exhibition Theme</h4>
+                                        <p>This exhibition celebrates the power of abstraction in contemporary painting,
+                                            featuring 30 artists who explore color, form, and gesture to express emotion
+                                            and ideas. The works range from minimalist compositions to energetic,
+                                            gestural paintings that push the boundaries of the medium.</p>
+                                    </div>
+
+                                    <div class="exhibition-details-section">
+                                        <h4>Exhibition Details</h4>
+                                        <ul>
+                                            <li><strong>Opening Reception:</strong> April 4, 2026 (6-9pm)</li>
+                                            <li><strong>Curator Tour:</strong> April 11, 2026 (2pm)</li>
+                                            <li><strong>Location:</strong> Contemporary Gallery</li>
+                                            <li><strong>Panel Discussion:</strong> April 25, 2026 (3pm)</li>
+                                            <li><strong>Workshop:</strong> Color Theory for Painters (May 2)</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="exhibition-details-grid" style="margin-top: 20px;">
+                                    <div class="exhibition-details-section">
+                                        <h4>Featured Approaches</h4>
+                                        <ul>
+                                            <li>Color field painting</li>
+                                            <li>Geometric abstraction</li>
+                                            <li>Gestural expressionism</li>
+                                            <li>Minimalist compositions</li>
+                                            <li>Mixed media abstraction</li>
+                                        </ul>
+                                    </div>
+
+                                    <div class="exhibition-details-section">
+                                        <h4>Educational Events</h4>
+                                        <ul>
+                                            <li>Abstract painting techniques demo</li>
+                                            <li>Color theory masterclass</li>
+                                            <li>Artists' roundtable discussion</li>
+                                            <li>Gallery talks with exhibiting artists</li>
+                                            <li>Abstract composition workshop</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Artist Opportunities -->
+        <section id="opportunities" class="section-light">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Artist Opportunities</h2>
+                    <p>Submit your work for upcoming exhibitions</p>
+                </div>
+
+                <div class="highlight-box">
+                    <h3>2027 Solo and Group Exhibition Proposals</h3>
+                    <p><strong>Application Deadline:</strong> Monday, July 27, 2026 (4pm MST)</p>
+                    <p>The Exhibitions Committee is in the process of organizing solo and group exhibitions for 2027.
+                        We're seeking innovative proposals from artists working in all media. Both emerging and
+                        established artists are encouraged to apply.</p>
+
+                    <h4>Eligibility</h4>
+                    <ul>
+                        <li>Artists must be 18 years or older</li>
+                        <li>All media accepted (2D, 3D, video, installation, etc.)</li>
+                        <li>Open to artists based in Arizona, New Mexico, Nevada, Utah, and California</li>
+                        <li>Previous exhibition experience not required</li>
+                    </ul>
+
+                    <h4>Submission Requirements</h4>
+                    <ul>
+                        <li>10-15 images of recent work (within the last 3 years)</li>
+                        <li>Artist statement (500 words max)</li>
+                        <li>Exhibition proposal outline</li>
+                        <li>CV or resume</li>
+                    </ul>
+
+                    <div class="text-center" style="margin-top: 30px;">
+                        <p>For application submission, please contact our Exhibitions Manager at <a
+                                href="mailto:artsparkfairs@gmail.com">artsparkfairs@gmail.com</a></p>
+                    </div>
+                </div>
+
+                <div class="text-center" style="margin-top: 40px;">
+                    <p>Questions about submissions? Contact our Exhibitions Manager at <a
+                            href="mailto:artsparkfairs@gmail.com">artsparkfairs@gmail.com</a></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            loadComponent('header', 'header.html');
+            loadComponent('footer', 'footer.html');
+            setActiveNav();
+
+            // Exhibition details toggle functionality
+            const toggleButtons = document.querySelectorAll('.details-toggle-btn');
+
+            toggleButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    const exhibitionId = this.getAttribute('data-exhibition');
+                    const detailsContent = document.getElementById(`exhibition-details-${exhibitionId}`);
+
+                    // Toggle active class on button
+                    this.classList.toggle('active');
+
+                    // Toggle active class on content
+                    detailsContent.classList.toggle('active');
+
+                    // Update button text
+                    const buttonText = this.querySelector('span');
+                    if (detailsContent.classList.contains('active')) {
+                        buttonText.textContent = 'Hide Details';
+                    } else {
+                        buttonText.textContent = exhibitionId === 'main' ? 'View Exhibition Details' : 'View Details';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

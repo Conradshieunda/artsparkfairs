@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Artspark Fairs</title>
+    <meta name="description"
+        content="Get in touch with Artspark Fairs. We're here to answer your questions about exhibitions, classes, and events.">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Open+Sans:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        :root {
+            --accent-gradient: linear-gradient(135deg, #1a1a2e 0%, #9a2b6e 100%);
+            --form-bg: #ffffff;
+            --input-border: #e1e1e1;
+            --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --shadow-medium: 0 15px 40px rgba(0, 0, 0, 0.12);
+            --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            background-color: #fcfcfc;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section - FIXED */
+        .contact-hero {
+            background: var(--accent-gradient);
+            color: white;
+            padding: 100px 0 140px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-hero::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(to top, #fcfcfc, transparent);
+        }
+
+        .contact-hero h1 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 3.5rem;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .tagline {
+            opacity: 0.9;
+            font-size: 1.3rem;
+            font-weight: 300;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        /* Floating decorative elements */
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .shape-1 {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            left: 10%;
+            animation: float 20s infinite linear;
+        }
+
+        .shape-2 {
+            width: 120px;
+            height: 120px;
+            bottom: 30%;
+            right: 15%;
+            animation: float 25s infinite linear reverse;
+        }
+
+        /* Main Grid */
+        .contact-wrapper {
+            max-width: 1100px;
+            margin: -80px auto 80px;
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-medium);
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        /* Sidebar Info - Enhanced */
+        .contact-sidebar {
+            background: linear-gradient(135deg, #1a1a2e 0%, #2a2a4e 100%);
+            color: white;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-sidebar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--accent-gradient);
+        }
+
+        .sidebar-title h3 {
+            color: white;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            position: relative;
+        }
+
+        .sidebar-title h3::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        .info-link {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.9);
+            transition: var(--transition-smooth);
+            position: relative;
+            z-index: 1;
+        }
+
+        .info-link:hover {
+            color: #fff;
+            transform: translateX(5px);
+        }
+
+        .info-link:hover i {
+            background: var(--primary-color);
+            transform: scale(1.1);
+        }
+
+        .info-link i {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            font-size: 1.2rem;
+            transition: var(--transition-smooth);
+        }
+
+        .info-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-text span:first-child {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .info-text span:last-child {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 4px;
+        }
+
+        /* Form Styling - Enhanced */
+        .contact-form-area {
+            padding: 50px;
+            position: relative;
+        }
+
+        .contact-form-area::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--accent-gradient);
+            transform: translateY(-100%);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+        }
+
+        .input-group input,
+        .input-group select,
+        .input-group textarea {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid var(--input-border);
+            border-radius: 10px;
+            font-family: inherit;
+            transition: var(--transition-smooth);
+            background: #f9f9f9;
+            font-size: 1rem;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus,
+        .input-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: white;
+            box-shadow: 0 8px 20px rgba(154, 43, 110, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .input-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Modern submit button */
+        .submit-btn {
+            background: var(--accent-gradient);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .submit-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(154, 43, 110, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Success/Error message styling */
+        .message-alert {
+            display: none;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .message-alert.success {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+        }
+
+        .message-alert.error {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+            color: white;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            33% {
+                transform: translateY(-20px) rotate(120deg);
+            }
+
+            66% {
+                transform: translateY(20px) rotate(240deg);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+                margin: -50px 20px 50px;
+            }
+
+            .contact-hero {
+                padding: 80px 0 100px;
+            }
+
+            .contact-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-sidebar,
+            .contact-form-area {
+                padding: 30px;
+            }
+
+            .floating-shapes {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .contact-hero h1 {
+                font-size: 2rem;
+            }
+
+            .tagline {
+                font-size: 1.1rem;
+            }
+
+            .info-link i {
+                width: 45px;
+                height: 45px;
+                margin-right: 15px;
+            }
+        }
+
+        /* Loading animation for form submission */
+        .submit-btn.loading {
+            position: relative;
+            color: transparent;
+        }
+
+        .submit-btn.loading::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 20px;
+            height: 20px;
+            margin: -10px 0 0 -10px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <main>
+        <section class="contact-hero">
+            <div class="floating-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+            </div>
+            <div class="container">
+                <h1>Let's Connect</h1>
+                <p class="tagline">Have a question? We're here to help you spark your creativity.</p>
+            </div>
+        </section>
+
+        <section class="container">
+            <div class="contact-wrapper">
+                <div class="contact-sidebar">
+                    <div class="sidebar-title">
+                        <h3>Contact Information</h3>
+                        <p style="color: rgba(255,255,255,0.7); margin-bottom: 40px; line-height: 1.6;">Fill out the
+                            form and our team
+                            will get back to you within 24 hours. We're excited to hear from you!</p>
+
+                        <a href="tel:6022169302" class="info-link">
+                            <i class="fas fa-phone"></i>
+                            <div class="info-text">
+                                <span>Phone Number</span>
+                                <span>(602) 216-9302</span>
+                            </div>
+                        </a>
+                        <a href="mailto:artsparkfairs@gmail.com" class="info-link">
+                            <i class="fas fa-envelope"></i>
+                            <div class="info-text">
+                                <span>Email Address</span>
+                                <span>artsparkfairs@gmail.com</span>
+                            </div>
+                        </a>
+
+                    </div>
+
+
+                </div>
+
+                <div class="contact-form-area">
+                    <form id="contactForm">
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label for="fullName">Full Name</label>
+                                <input type="text" id="fullName" name="fullName" placeholder="John Doe" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" placeholder="(123) 456-7890">
+                            </div>
+                            <div class="input-group">
+                                <label for="subject">How can we help?</label>
+                                <select id="subject" name="subject">
+                                    <option value="general">General Inquiry</option>
+                                    <option value="classes">Classes & Education</option>
+                                    <option value="exhibitions">Exhibitions</option>
+                                    <option value="support">Membership & Support</option>
+                                    <option value="collaboration">Collaboration</option>
+                                    <option value="feedback">Feedback & Suggestions</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="message">Your Message</label>
+                            <textarea id="message" name="message" rows="6"
+                                placeholder="Tell us more about your inquiry, ideas, or questions..."
+                                required></textarea>
+                        </div>
+
+                        <div class="input-group" style="margin-bottom: 10px;">
+                            <label style="font-weight: normal; text-transform: none; letter-spacing: normal;">
+                                <input type="checkbox" name="newsletter" style="margin-right: 10px;">
+                                Subscribe to our newsletter for updates and events
+                            </label>
+                        </div>
+
+                        <button type="submit" class="submit-btn">
+                            <span>Send Message</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+
+                        <div id="successMessage" class="message-alert success">
+                            <i class="fas fa-check-circle" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                            <h3 style="margin-bottom: 10px;">Message Sent!</h3>
+                            <p>Thank you for reaching out. We'll get back to you within 24 hours.</p>
+                        </div>
+
+                        <div id="errorMessage" class="message-alert error">
+                            <i class="fas fa-exclamation-triangle" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                            <h3 style="margin-bottom: 10px;">Something went wrong!</h3>
+                            <p>Failed to send message. Please try again or contact us directly.</p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Form submission handling
+            const contactForm = document.getElementById('contactForm');
+            const successMessage = document.getElementById('successMessage');
+            const errorMessage = document.getElementById('errorMessage');
+            const submitBtn = contactForm.querySelector('.submit-btn');
+            const API_BASE = 'https://artspark-api.onrender.com';
+
+            // Prevent double submission
+            let isSubmitting = false;
+
+            // Enhanced form submission
+            contactForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                // Prevent multiple submissions
+                if (isSubmitting) {
+                    console.log('Already submitting, please wait...');
+                    return;
+                }
+
+                isSubmitting = true;
+
+                // Show loading state
+                submitBtn.classList.add('loading');
+                submitBtn.disabled = true;
+                successMessage.style.display = 'none';
+                errorMessage.style.display = 'none';
+
+                // Collect form data
+                const formData = {
+                    fullName: document.getElementById('fullName').value.trim(),
+                    email: document.getElementById('email').value.trim(),
+                    subject: document.getElementById('subject').value,
+                    message: document.getElementById('message').value.trim(),
+                    phone: document.getElementById('phone').value.trim() || '',
+                    newsletter: document.querySelector('input[name="newsletter"]').checked,
+                    timestamp: new Date().toISOString()
+                };
+
+                console.log('Submitting contact form...');
+
+                try {
+                    // Try to submit to backend
+                    const response = await fetch(`${API_BASE}/api/contact`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify(formData)
+                    });
+
+                    if (response.ok) {
+                        const result = await response.json();
+                        console.log('✅ Successfully submitted to backend:', result);
+
+                        // Show success message
+                        successMessage.style.display = 'block';
+                        successMessage.innerHTML = `
+                        <i class="fas fa-check-circle" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                        <h3 style="margin-bottom: 10px;">Message Sent Successfully!</h3>
+                        <p>Thank you for contacting Artspark Fairs. We'll respond within 24 hours.</p>
+                        ${result.id ? `<p><small>Reference: ${result.id}</small></p>` : ''}
+                    `;
+
+                        // Reset form
+                        contactForm.reset();
+
+                    } else if (response.status === 404) {
+                        // Endpoint doesn't exist - fallback to localStorage
+                        throw new Error('Contact endpoint not available - using local storage');
+                    } else {
+                        throw new Error(`Server error: ${response.status}`);
+                    }
+
+                } catch (error) {
+                    console.warn('⚠️ Backend submission failed, using fallback:', error.message);
+
+                    // Fallback to localStorage
+                    try {
+                        // Save to localStorage
+                        const messages = JSON.parse(localStorage.getItem('artspark_contact_messages') || '[]');
+                        const message = {
+                            id: 'local_' + Date.now(),
+                            timestamp: new Date().toISOString(),
+                            ...formData,
+                            savedLocally: true
+                        };
+                        messages.push(message);
+                        localStorage.setItem('artspark_contact_messages', JSON.stringify(messages));
+
+                        // Show success message with fallback notice
+                        successMessage.style.display = 'block';
+                        successMessage.innerHTML = `
+                        <i class="fas fa-check-circle" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                        <h3 style="margin-bottom: 10px;">Message Saved!</h3>
+                        <p>Your message has been saved. We'll process it as soon as possible.</p>
+                        <p><small><i class="fas fa-info-circle"></i> Saved locally due to connection</small></p>
+                        <p><small>ID: ${message.id}</small></p>
+                    `;
+
+                        // Reset form
+                        contactForm.reset();
+
+                    } catch (storageError) {
+                        console.error('❌ Local storage failed:', storageError);
+
+                        // Show error message
+                        errorMessage.style.display = 'block';
+                        errorMessage.innerHTML = `
+                        <i class="fas fa-exclamation-triangle" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                        <h3 style="margin-bottom: 10px;">Unable to Save Message</h3>
+                        <p>Please try again or contact us directly:</p>
+                        <p><strong>Email:</strong> artsparkfairs@gmail.com</p>
+                        <p><strong>Phone:</strong> (602) 216-9302</p>
+                    `;
+                    }
+
+                } finally {
+                    // Reset button state
+                    submitBtn.classList.remove('loading');
+                    submitBtn.disabled = false;
+                    isSubmitting = false;
+
+                    // Scroll to message
+                    successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                    // Auto-hide messages after 10 seconds
+                    setTimeout(() => {
+                        successMessage.style.display = 'none';
+                        errorMessage.style.display = 'none';
+                    }, 10000);
+                }
+            });
+
+            // Add floating shapes animation
+            const shapes = document.querySelectorAll('.shape');
+            shapes.forEach(shape => {
+                shape.style.animationDelay = Math.random() * 5 + 's';
+            });
+
+            // Add input validation feedback
+            const inputs = contactForm.querySelectorAll('input, textarea, select');
+            inputs.forEach(input => {
+                input.addEventListener('blur', function () {
+                    if (this.value.trim() === '' && this.hasAttribute('required')) {
+                        this.style.borderColor = '#ff6b6b';
+                    } else {
+                        this.style.borderColor = '';
+                    }
+                });
+
+                input.addEventListener('input', function () {
+                    this.style.borderColor = '';
+                });
+            });
+
+            // Test backend connection on load
+            async function testBackend() {
+                try {
+                    const response = await fetch(`${API_BASE}/api/test`);
+                    if (response.ok) {
+                        console.log('✅ Backend connection test passed');
+                        return true;
+                    }
+                } catch (error) {
+                    console.log('⚠️ Backend connection test failed:', error.message);
+                }
+                return false;
+            }
+
+            // Run connection test
+            setTimeout(testBackend, 1000);
+        });
+    </script>
+</body>
+
+</html>
