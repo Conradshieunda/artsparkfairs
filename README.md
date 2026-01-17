@@ -1,0 +1,2 @@
+# artsparkfairs
+Vendor-events directory
